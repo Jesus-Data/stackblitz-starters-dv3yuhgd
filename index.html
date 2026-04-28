@@ -1,0 +1,2669 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de Estudio Integral · Machine Learning · 07MBID · VIU</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+
+<style>
+:root {
+    --ink: #f4ede0;
+    --ink-dim: #c9bfa8;
+    --ink-faint: #8a8170;
+    --paper: #1a1613;
+    --paper-soft: #221d18;
+    --paper-card: #2a241e;
+    --amber: #e8a547;
+    --amber-bright: #f4c17a;
+    --sage: #97b5a0;
+    --rust: #d97757;
+    --crimson: #e06c5e;
+    --line: #3a332b;
+    --line-soft: #2d2721;
+    --shadow: 0 20px 60px rgba(0,0,0,.35), 0 2px 8px rgba(0,0,0,.2);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+
+body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Fraunces', Georgia, serif;
+    font-optical-sizing: auto;
+    font-size: 17px;
+    line-height: 1.75;
+    background-image:
+        radial-gradient(ellipse at 20% 0%, rgba(232,165,71,.04) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 100%, rgba(151,181,160,.03) 0%, transparent 50%);
+    min-height: 100vh;
+}
+
+/* --- LAYOUT --- */
+.layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    max-width: 1700px;
+    margin: 0 auto;
+    min-height: 100vh;
+}
+
+/* --- SIDEBAR --- */
+.sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 36px 22px 36px 30px;
+    border-right: 1px solid var(--line);
+    background: var(--paper-soft);
+}
+.sidebar::-webkit-scrollbar { width: 6px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
+
+.brand {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+.brand-mark {
+    font-family: 'Fraunces', serif;
+    font-weight: 800;
+    font-size: 42px;
+    letter-spacing: -0.03em;
+    color: var(--amber);
+    line-height: 1;
+}
+.brand-sub {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+}
+.brand-title {
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    color: var(--ink-dim);
+    line-height: 1.4;
+    margin-bottom: 24px;
+    font-style: italic;
+}
+
+.nav-block {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+}
+.nav-block:first-of-type { border-top: none; padding-top: 0; }
+
+.nav-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 9.5px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin: 4px 0 8px;
+    display: block;
+    font-weight: 600;
+}
+
+.nav a {
+    display: block;
+    color: var(--ink-dim);
+    text-decoration: none;
+    padding: 5px 8px 5px 12px;
+    border-left: 2px solid transparent;
+    font-size: 13.5px;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.2s;
+    line-height: 1.35;
+}
+.nav a:hover {
+    color: var(--amber);
+    border-left-color: var(--amber);
+    background: rgba(232,165,71,.05);
+}
+.chapter-num {
+    color: var(--amber);
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    margin-right: 6px;
+    font-size: 12px;
+    font-style: italic;
+}
+
+/* --- MAIN --- */
+main {
+    padding: 50px 70px 100px;
+    max-width: 1100px;
+}
+
+/* --- HERO --- */
+.hero {
+    padding: 30px 0 70px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 70px;
+}
+.hero-kicker {
+    font-family: 'Inter', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    font-size: 11px;
+    color: var(--amber);
+    margin-bottom: 18px;
+}
+.hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(44px, 6.5vw, 78px);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    margin-bottom: 22px;
+    color: var(--ink);
+}
+.hero h1 em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--amber);
+}
+.hero-lead {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--ink-dim);
+    max-width: 740px;
+    margin-bottom: 28px;
+}
+.hero-meta {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    padding-top: 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12.5px;
+    color: var(--ink-faint);
+}
+.hero-meta strong {
+    display: block;
+    color: var(--ink);
+    font-weight: 500;
+    font-size: 13.5px;
+    margin-top: 4px;
+}
+
+/* --- BLOQUE DIVIDERS --- */
+.bloque {
+    margin: 100px 0 60px;
+    padding: 50px 0 30px;
+    border-top: 2px solid var(--amber);
+    border-bottom: 1px solid var(--line);
+    position: relative;
+}
+.bloque-label {
+    font-family: 'Inter', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    font-size: 11px;
+    color: var(--amber);
+    margin-bottom: 16px;
+    font-weight: 600;
+}
+.bloque h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(38px, 5vw, 60px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-bottom: 14px;
+}
+.bloque h1 em {
+    font-style: italic;
+    color: var(--amber);
+    font-weight: 400;
+}
+.bloque-desc {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    color: var(--ink-dim);
+    max-width: 700px;
+    line-height: 1.55;
+}
+
+/* --- CHAPTERS --- */
+.chapter {
+    margin-bottom: 90px;
+    scroll-margin-top: 30px;
+}
+
+.chapter-header {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 28px;
+    align-items: baseline;
+    margin-bottom: 36px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+}
+.chapter-number {
+    font-family: 'Fraunces', serif;
+    font-size: 76px;
+    font-weight: 800;
+    font-style: italic;
+    color: var(--amber);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+}
+.chapter-title h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+}
+.chapter-title .chapter-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 10.5px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--sage);
+}
+
+/* --- HEADINGS --- */
+h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    margin: 50px 0 18px;
+    color: var(--ink);
+    position: relative;
+    padding-left: 18px;
+}
+h3::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 13px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--amber);
+}
+h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 28px 0 12px;
+    color: var(--ink);
+}
+h5 {
+    font-family: 'Inter', sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin: 22px 0 10px;
+}
+
+/* --- BODY TEXT --- */
+p { margin-bottom: 16px; }
+p + h3, p + h4 { margin-top: 36px; }
+
+strong { color: var(--ink); font-weight: 600; }
+em { color: var(--amber-bright); }
+
+a {
+    color: var(--amber);
+    text-decoration-color: rgba(232,165,71,.4);
+    text-underline-offset: 3px;
+}
+a:hover { color: var(--amber-bright); }
+
+ul, ol {
+    margin: 0 0 20px 0;
+    padding-left: 22px;
+}
+li {
+    margin-bottom: 8px;
+    line-height: 1.7;
+}
+li::marker { color: var(--amber); }
+
+/* --- CALLOUTS --- */
+.callout {
+    position: relative;
+    background: var(--paper-card);
+    border-radius: 4px;
+    padding: 20px 26px 20px 58px;
+    margin: 26px 0;
+    border-left: 3px solid var(--amber);
+    font-family: 'Fraunces', serif;
+    box-shadow: var(--shadow);
+}
+.callout::before {
+    content: '';
+    position: absolute;
+    left: 22px;
+    top: 24px;
+    width: 24px;
+    height: 24px;
+    background-repeat: no-repeat;
+}
+.callout-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--amber);
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+.callout p { margin-bottom: 6px; }
+.callout p:last-child { margin-bottom: 0; }
+
+.exam {
+    border-left-color: var(--crimson);
+    background: linear-gradient(135deg, rgba(224,108,94,.06) 0%, var(--paper-card) 60%);
+}
+.exam::before { content: '⚠'; color: var(--crimson); font-size: 22px; top: 20px; left: 20px; background: none; }
+.exam .callout-label { color: var(--crimson); }
+
+.key { border-left-color: var(--amber); }
+.key::before { content: '★'; color: var(--amber); font-size: 20px; top: 20px; left: 20px; background: none; }
+
+.concept {
+    border-left-color: var(--sage);
+    background: linear-gradient(135deg, rgba(151,181,160,.05) 0%, var(--paper-card) 60%);
+}
+.concept::before { content: '◆'; color: var(--sage); font-size: 18px; top: 20px; left: 22px; background: none; }
+.concept .callout-label { color: var(--sage); }
+
+.pitfall { border-left-color: var(--rust); }
+.pitfall::before { content: '✕'; color: var(--rust); font-size: 22px; top: 18px; left: 22px; background: none; }
+.pitfall .callout-label { color: var(--rust); }
+
+.quote {
+    border-left-color: var(--amber-bright);
+    background: linear-gradient(135deg, rgba(244,193,122,.05) 0%, var(--paper-card) 60%);
+    font-style: italic;
+}
+.quote::before { content: '”'; color: var(--amber); font-size: 38px; top: 8px; left: 18px; background: none; line-height: 1; font-family: 'Fraunces', serif; }
+.quote .callout-label { color: var(--amber); font-style: normal; }
+
+/* --- FORMULA --- */
+.formula {
+    background: var(--paper-soft);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 18px 22px;
+    margin: 22px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14.5px;
+    text-align: center;
+    color: var(--amber-bright);
+    position: relative;
+    overflow-x: auto;
+}
+.formula::before {
+    content: 'FÓRMULA';
+    position: absolute;
+    top: -8px;
+    left: 16px;
+    background: var(--paper);
+    padding: 0 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    color: var(--ink-faint);
+}
+
+/* --- CODE --- */
+code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.88em;
+    background: var(--paper-soft);
+    color: var(--amber-bright);
+    padding: 2px 6px;
+    border-radius: 3px;
+    border: 1px solid var(--line-soft);
+}
+
+pre {
+    background: #0e0b08 !important;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 20px 22px !important;
+    margin: 22px 0;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.65;
+    box-shadow: var(--shadow);
+    position: relative;
+}
+pre::before {
+    content: 'Python';
+    position: absolute;
+    top: 8px;
+    right: 14px;
+    font-family: 'Inter', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: var(--ink-faint);
+}
+pre code {
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: #e4e0d5;
+    font-size: inherit;
+}
+
+/* --- TABLES --- */
+.table-wrap {
+    overflow-x: auto;
+    margin: 24px 0;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--paper-soft);
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Inter', sans-serif;
+    font-size: 13.5px;
+}
+thead {
+    background: var(--paper-card);
+    border-bottom: 2px solid var(--amber);
+}
+th {
+    padding: 14px 16px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--amber);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+td {
+    padding: 12px 16px;
+    border-top: 1px solid var(--line-soft);
+    color: var(--ink-dim);
+    vertical-align: top;
+}
+tr:first-child td { border-top: none; }
+tbody tr:hover { background: rgba(232,165,71,.03); }
+td strong { color: var(--ink); }
+
+/* --- COMPARISON GRID --- */
+.compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin: 26px 0;
+}
+.compare-card {
+    padding: 22px;
+    border-radius: 4px;
+    background: var(--paper-soft);
+    border: 1px solid var(--line);
+}
+.compare-card h4 { margin-top: 0; color: var(--amber); }
+.compare-card.pro { border-top: 3px solid var(--sage); }
+.compare-card.con { border-top: 3px solid var(--crimson); }
+.compare-card.pro h4 { color: var(--sage); }
+.compare-card.con h4 { color: var(--crimson); }
+
+/* --- CHEAT GRID --- */
+.cheat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin: 22px 0;
+}
+.cheat-card {
+    background: var(--paper-card);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 18px 20px;
+    position: relative;
+}
+.cheat-card h5 { margin: 0 0 8px; color: var(--amber); }
+.cheat-card p {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ink-dim);
+    margin-bottom: 0;
+}
+.cheat-card code { font-size: 11.5px; }
+
+/* --- RULE & ORNAMENT --- */
+.rule {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--line), transparent);
+    margin: 56px 0;
+}
+.ornament {
+    text-align: center;
+    color: var(--amber);
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    margin: 36px 0;
+    letter-spacing: 1em;
+    opacity: 0.5;
+}
+
+/* --- EXAM SECTION --- */
+.exam-section {
+    background: linear-gradient(135deg, rgba(224,108,94,.04) 0%, var(--paper-card) 100%);
+    border: 1px solid rgba(224,108,94,.3);
+    border-radius: 6px;
+    padding: 36px;
+    margin: 36px 0;
+}
+.exam-question {
+    background: var(--paper-soft);
+    border-left: 3px solid var(--amber);
+    padding: 16px 22px;
+    margin: 16px 0;
+    border-radius: 0 4px 4px 0;
+}
+.exam-question-num {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--amber);
+    font-size: 17px;
+    font-weight: 600;
+}
+.exam-question p { margin-bottom: 6px; }
+.exam-answer {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+    font-size: 14.5px;
+    color: var(--ink-dim);
+}
+.exam-answer strong {
+    color: var(--sage);
+    font-family: 'Inter', sans-serif;
+    font-size: 10.5px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* --- ALGO STEPS --- */
+.algo-steps {
+    counter-reset: step;
+    list-style: none;
+    padding: 0;
+    margin: 24px 0;
+}
+.algo-steps li {
+    counter-increment: step;
+    padding: 16px 18px 16px 64px;
+    margin-bottom: 10px;
+    background: var(--paper-soft);
+    border-radius: 4px;
+    border-left: 2px solid var(--amber);
+    position: relative;
+    font-size: 15px;
+}
+.algo-steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 16px;
+    top: 12px;
+    width: 34px;
+    height: 34px;
+    background: var(--paper);
+    border: 1px solid var(--amber);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--amber);
+    font-size: 15px;
+}
+
+/* --- PROGRESS --- */
+.progress {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: transparent;
+    z-index: 100;
+}
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(to right, var(--amber), var(--rust));
+    width: 0%;
+    transition: width 0.05s;
+}
+
+/* --- FOOTER --- */
+footer {
+    margin-top: 100px;
+    padding: 50px 0 30px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--ink-faint);
+    letter-spacing: 0.05em;
+}
+
+/* --- TIMELINE --- */
+.timeline {
+    margin: 28px 0;
+    padding-left: 30px;
+    border-left: 2px solid var(--line);
+}
+.timeline-item {
+    position: relative;
+    padding: 8px 0 8px 20px;
+    margin-bottom: 8px;
+}
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -38px;
+    top: 18px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 2px solid var(--amber);
+}
+.timeline-item strong { color: var(--amber); font-family: 'Inter', sans-serif; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; display: block; margin-bottom: 2px; }
+
+/* --- RESPONSIVE --- */
+@media (max-width: 1100px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar {
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+    }
+    main { padding: 36px 22px 70px; }
+    .compare-grid { grid-template-columns: 1fr; }
+    .chapter-header { grid-template-columns: 1fr; gap: 8px; }
+    .chapter-number { font-size: 56px; }
+    .chapter-title h2 { font-size: 28px; }
+    .hero h1 { font-size: 44px; }
+    .bloque h1 { font-size: 36px; }
+}
+
+::selection { background: rgba(232,165,71,.3); color: var(--ink); }
+
+.chapter { animation: fade-up 0.8s ease-out; }
+@keyframes fade-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+
+<div class="layout">
+
+<!-- ================= SIDEBAR ================= -->
+<aside class="sidebar">
+    <div class="brand">
+        <span class="brand-mark">M</span>
+        <span class="brand-sub">07 MBID · VIU</span>
+    </div>
+    <p class="brand-title">Guía integral de Machine Learning<br>Curso 2026</p>
+
+    <nav class="nav">
+        <div class="nav-block">
+            <span class="nav-label">Apertura</span>
+            <a href="#intro">Visión general</a>
+            <a href="#normativa">Normativa y evaluación</a>
+            <a href="#metodologia">Metodología experimental</a>
+            <a href="#preparacion">Preparación de datos</a>
+        </div>
+
+        <div class="nav-block">
+            <span class="nav-label">Bloque 1 · No supervisado</span>
+            <a href="#cap1"><span class="chapter-num">1.1</span>Clustering jerárquico</a>
+            <a href="#cap2"><span class="chapter-num">1.2</span>K-means y particiones</a>
+            <a href="#cap3"><span class="chapter-num">1.3</span>DBSCAN y Mean-Shift</a>
+            <a href="#cap4"><span class="chapter-num">1.4</span>Gaussian Mixture Models</a>
+            <a href="#cap5"><span class="chapter-num">1.5</span>PCA</a>
+            <a href="#cap6"><span class="chapter-num">1.6</span>Selección de features</a>
+        </div>
+
+        <div class="nav-block">
+            <span class="nav-label">Bloque 2 · Supervisado</span>
+            <a href="#cap7"><span class="chapter-num">2.1</span>Train/Test y validación</a>
+            <a href="#cap8"><span class="chapter-num">2.2</span>K-NN</a>
+            <a href="#cap9"><span class="chapter-num">2.3</span>Árboles de decisión</a>
+            <a href="#cap10"><span class="chapter-num">2.4</span>Random Forest</a>
+            <a href="#cap11"><span class="chapter-num">2.5</span>SVM</a>
+            <a href="#cap12"><span class="chapter-num">2.6</span>Métricas y desbalance</a>
+        </div>
+
+        <div class="nav-block">
+            <span class="nav-label">Bloque 3 · Otras técnicas</span>
+            <a href="#cap13"><span class="chapter-num">3.1</span>Hiperparámetros</a>
+            <a href="#cap14"><span class="chapter-num">3.2</span>Algoritmos genéticos</a>
+            <a href="#cap15"><span class="chapter-num">3.3</span>Redes neuronales (MLP)</a>
+            <a href="#cap16"><span class="chapter-num">3.4</span>Deep Learning · CNN</a>
+        </div>
+
+        <div class="nav-block">
+            <span class="nav-label">Examen</span>
+            <a href="#claves">Claves del profesor</a>
+            <a href="#preguntas">Preguntas tipo examen</a>
+            <a href="#cheatsheet">Cheat sheet maestro</a>
+            <a href="#practicas">Tips para las prácticas</a>
+        </div>
+    </nav>
+</aside>
+
+<!-- ================= MAIN ================= -->
+<main>
+
+<!-- ============================================= -->
+<!-- HERO                                          -->
+<!-- ============================================= -->
+<section class="hero">
+    <div class="hero-kicker">Máster en Big Data y Visual Analytics · Asignatura 07 MBID · 2026</div>
+    <h1>Machine<br>Learning <em>integral</em></h1>
+    <p class="hero-lead">Guía construida a partir de las once sesiones del curso del profesor José Carlos González Jurado y los seis notebooks de prácticas. Todo el temario sintetizado, con énfasis explícito en lo que el profesor ha repetido en clase y marcado como crítico para el examen.</p>
+    <div class="hero-meta">
+        <div>Bloques<strong>3 · No supervisado, supervisado, otras</strong></div>
+        <div>Sesiones<strong>11 transcripciones procesadas</strong></div>
+        <div>Examen<strong>20 preguntas test · 40 min</strong></div>
+        <div>Crítico<strong>Aprobar Práctica 2 es OBLIGATORIO</strong></div>
+    </div>
+</section>
+
+<!-- ============================================= -->
+<!-- INTRO                                         -->
+<!-- ============================================= -->
+<section id="intro">
+    <h3>Las tres grandes ramas que cubre la asignatura</h3>
+    <p>El curso se articula sobre tres grandes familias de técnicas, todas vinculadas por un mismo flujo experimental. La asignatura no profundiza en matemáticas avanzadas: el énfasis está en <strong>saber experimentar bien</strong>, justificar decisiones y construir un pipeline reproducible.</p>
+
+    <div class="callout quote">
+        <span class="callout-label">El profesor lo dijo así</span>
+        <p>"Lo que vamos a ver, lo principal y lo más importante, la clave de todas, es saber hacer una buena experimentación."</p>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>Bloque</th><th>Tipo</th><th>Disponen de etiquetas?</th><th>Objetivo</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>1 · No supervisado</strong></td><td>Clustering, reducción dim.</td><td>NO</td><td>Descubrir grupos, reducir dimensiones, anomalías</td></tr>
+                <tr><td><strong>2 · Supervisado</strong></td><td>Clasificación, regresión</td><td>SÍ</td><td>Predecir una variable de salida</td></tr>
+                <tr><td><strong>3 · Otras técnicas</strong></td><td>Optimización, redes</td><td>Variable</td><td>Hiperparámetros, redes neuronales, deep learning</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="callout exam">
+        <span class="callout-label">Pregunta de examen "muy guapa" según el profesor</span>
+        <p>La diferencia fundamental entre <strong>aprendizaje supervisado y no supervisado</strong> es que en el supervisado <em>damos al algoritmo la respuesta correcta</em> durante el entrenamiento (las etiquetas), mientras que en el no supervisado solo le damos los datos y el algoritmo debe encontrar estructura por sí mismo. El profesor lo enfatizó textualmente: <em>"sostiene quitará fuego porque es pregunta de examen muy muy muy guapa"</em>.</p>
+    </div>
+</section>
+
+<!-- ============================================= -->
+<!-- NORMATIVA                                     -->
+<!-- ============================================= -->
+<section id="normativa">
+    <h3>Normativa y evaluación de la asignatura</h3>
+
+    <p>El profesor dedicó la primera sesión completa a esto, así que merece estar al inicio de la guía. <strong>Saber la normativa evita suspensos técnicos por descuido</strong>.</p>
+
+    <h4>Esquema de evaluación</h4>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>Componente</th><th>Peso</th><th>Notas</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>Portafolio</strong></td><td>60%</td><td>Práctica 1 + Práctica 2 + actividades. Debe aprobarse en media.</td></tr>
+                <tr><td><strong>Examen final</strong></td><td>40%</td><td>20 preguntas tipo test, 40 min. Debe aprobarse por separado.</td></tr>
+                <tr><td><strong>Si no apruebas uno</strong></td><td>—</td><td>Nota máxima en el acta = 4. Las dos partes se aprueban por separado.</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="callout exam">
+        <span class="callout-label">Crítico para José</span>
+        <p><strong>Aprobar la Práctica 2 es OBLIGATORIO</strong> para aprobar la asignatura — y es obligatoria para titularse del máster. Si suspendes Práctica 2, la nota máxima posible en el acta es 4, sin importar lo bien que lleves el resto. El profesor: <em>"esto está pase muy muy muy muy importante… la importancia capital de la Práctica 2"</em>.</p>
+    </div>
+
+    <h4>Calendario y entregas (extraído de la sesión 1)</h4>
+    <div class="timeline">
+        <div class="timeline-item">
+            <strong>Convocatoria adelantada · Práctica 1</strong>
+            22 de marzo. Te devuelvo retroalimentación, puedes mejorar y reentregar para la convocatoria normal.
+        </div>
+        <div class="timeline-item">
+            <strong>Convocatoria adelantada · Examen</strong>
+            23 de abril (24 horas para hacerlo). Solo en primera convocatoria.
+        </div>
+        <div class="timeline-item">
+            <strong>Convocatoria primera · Portafolio</strong>
+            Viernes antes del fin de semana del examen final.
+        </div>
+        <div class="timeline-item">
+            <strong>Convocatoria segunda · Última oportunidad</strong>
+            Final de junio / principios de julio. Las prácticas son las mismas. Si no entregaste algo en primera, en segunda cuenta como cero.
+        </div>
+    </div>
+
+    <h4>El examen final en detalle</h4>
+    <ul>
+        <li><strong>20 preguntas</strong> de tipo test, opción única o múltiple.</li>
+        <li><strong>40 minutos</strong> para responder. Solo se puede iniciar en los primeros 15 minutos del horario.</li>
+        <li><strong>Puntuación:</strong> correcta = +0.5; incorrecta = −0.175; en blanco = 0.</li>
+        <li>En las preguntas de <strong>opción múltiple</strong>: hay que marcar TODAS las correctas y NINGUNA incorrecta para sumar el +0.5. No hay puntuación parcial.</li>
+        <li>Se ven todas las preguntas a la vez, puedes navegar entre ellas.</li>
+        <li>Cubre todo el temario, incluidos los vídeos del módulo evaluable.</li>
+    </ul>
+
+    <h4>El examen de vídeos (opcional pero gratis)</h4>
+    <ul>
+        <li>10% de la nota final, hasta un total de 11/10 (regalo del profesor).</li>
+        <li>Solo se puede hacer en <strong>primera convocatoria</strong>. Si no lo haces, en segunda cuenta como 0.</li>
+        <li>15 minutos · 10 preguntas tipo test, una por pantalla, sin posibilidad de volver atrás.</li>
+        <li>Las preguntas no contestadas no penalizan.</li>
+    </ul>
+
+    <h4>El foro de debate (otro regalo)</h4>
+    <p>Cumpliendo todas las reglas se obtiene hasta un punto extra:</p>
+    <ul>
+        <li>Mínimo <strong>2 publicaciones</strong> en hilos diferentes.</li>
+        <li>Al menos <strong>700 palabras totales</strong> entre todos los posts (sin contar fuentes).</li>
+        <li>Mencionar explícitamente a un compañero en el texto.</li>
+        <li>Aportar fuentes (artículos, libros, papers) en mínimo uno de los posts.</li>
+    </ul>
+
+    <div class="callout pitfall">
+        <span class="callout-label">Suspensos técnicos: lo que más le duele al profesor</span>
+        <p>El examen se hace con <strong>SMOWL</strong> (proctoring remoto). Errores comunes que llevan a un cero automático sin posibilidad de defensa:</p>
+        <ul>
+            <li>Tener instalados <em>TeamViewer, AnyDesk</em> u otro software de control remoto, incluso cerrado en segundo plano. <strong>Hay que desinstalarlos</strong>, no basta con cerrarlos.</li>
+            <li>Tener WhatsApp Web, Telegram o cualquier app de mensajería abierta o instalada.</li>
+            <li>Cámara mal colocada (debe verse manos, mesa, monitor; elevada 40-60 cm).</li>
+            <li>Iniciar el examen pasados los primeros 15 minutos.</li>
+        </ul>
+    </div>
+
+    <h4>Plagio</h4>
+    <div class="callout exam">
+        <span class="callout-label">Política firme</span>
+        <p>"En esta asignatura tenemos muchísimo en cuenta el tema del plagio. Todos los años hay algún expediente". Si comparas tu cuaderno con otros y son idénticos, el sistema lo detecta. Usar ChatGPT/Claude para apoyo conceptual está bien; copiar código entero entre compañeros, no.</p>
+    </div>
+</section>
+
+<!-- ============================================= -->
+<!-- METODOLOGIA                                   -->
+<!-- ============================================= -->
+<section id="metodologia">
+    <h3>Los 7 pasos del proceso experimental</h3>
+
+    <p>Esta sección la dio el profesor como una de las <strong>más importantes del curso</strong>. Es transversal a los tres bloques y se aplicará en todas las prácticas.</p>
+
+    <ol class="algo-steps">
+        <li><strong>Recopilación de datos:</strong> obtener los datos en bruto. Pueden venir de una BD relacional, un CSV, una API. Decidir qué representa una instancia.</li>
+        <li><strong>Exploración:</strong> entender variables, distribuciones, valores faltantes, correlaciones. Estadística descriptiva. Visualizaciones.</li>
+        <li><strong>Transformación / preprocesamiento:</strong> limpiar nulos, codificar categóricas, normalizar/estandarizar, crear nuevas variables, eliminar las inútiles.</li>
+        <li><strong>Selección del algoritmo:</strong> según naturaleza del problema. Probar dos o tres algoritmos diferentes.</li>
+        <li><strong>Configuración (hiperparámetros):</strong> probar distintas configuraciones del algoritmo. Validación cruzada para no engañarnos.</li>
+        <li><strong>Entrenamiento final:</strong> con la mejor configuración, entrenamiento exhaustivo. Aquí gastamos tiempo y recursos.</li>
+        <li><strong>Despliegue (deployment):</strong> exportar el modelo y ponerlo a disposición del cliente. Queda fuera del foco del curso pero se menciona.</li>
+    </ol>
+
+    <div class="callout key">
+        <span class="callout-label">Mantra del profesor</span>
+        <p>"Un mal ingeniero con buenos datos hará un trabajo mejor que un buen ingeniero con malos datos". Los datos son lo más importante. Cuida cada decisión que tomes sobre ellos.</p>
+    </div>
+
+    <h4>Qué evaluar más allá de los números</h4>
+    <p>El informe final no se puntúa por cuán precisa sea tu predicción. Lo que cuenta es:</p>
+    <ul>
+        <li>Que el proceso experimental esté bien <strong>documentado</strong>.</li>
+        <li>Que las decisiones estén <strong>justificadas</strong>.</li>
+        <li>Que se considere si los resultados realmente <strong>resuelven el problema del cliente</strong>.</li>
+        <li>Que no haya <strong>data leakage</strong> ni datos del futuro contaminando el modelo.</li>
+    </ul>
+</section>
+
+<!-- ============================================= -->
+<!-- PREPARACION DE DATOS                          -->
+<!-- ============================================= -->
+<section id="preparacion">
+    <h3>Preparación de datos: lo que aplica a TODOS los bloques</h3>
+
+    <h4>Tipos de variables y su tratamiento</h4>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>Tipo</th><th>Ejemplo</th><th>Transformación</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>Numérica continua</strong></td><td>Edad, precio, temperatura</td><td>Estandarizar (z-score) o normalizar (MinMax)</td></tr>
+                <tr><td><strong>Categórica binaria</strong></td><td>Verdadero/falso, sí/no</td><td>0/1 directo. Da igual qué sea cada uno.</td></tr>
+                <tr><td><strong>Categórica ordinal</strong></td><td>Poco / medio / mucho</td><td>Codificación numérica preservando orden (1, 2, 3)</td></tr>
+                <tr><td><strong>Categórica nominal pocas clases</strong></td><td>Color: rojo/verde/azul</td><td><strong>One-hot encoding</strong> (una columna por valor)</td></tr>
+                <tr><td><strong>Categórica nominal muchas clases</strong></td><td>150 departamentos</td><td>Quedarse con las top-N + categoría "otros". Luego one-hot.</td></tr>
+                <tr><td><strong>Identificador único</strong></td><td>ID cliente</td><td>Eliminar (no aporta nada al modelo)</td></tr>
+                <tr><td><strong>Texto libre</strong></td><td>Comentarios, descripciones</td><td>Eliminar o transformar a categóricas/numéricas</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h4>Tratamiento de valores nulos</h4>
+    <div class="callout concept">
+        <span class="callout-label">Filosofía del profesor</span>
+        <p>"Inventarte cosas significa adulterar la información. No es mejor recortar una instancia que inventar". Cada vez que rellenas un nulo con la media, le estás metiendo ruido al modelo. Hay que valorar cuidadosamente cuándo conviene.</p>
+    </div>
+
+    <p>Estrategias para imputar nulos, ordenadas por preferencia:</p>
+    <ol>
+        <li><strong>Eliminar la instancia</strong> si tiene muchos nulos.</li>
+        <li><strong>Eliminar la variable</strong> si la columna entera está mayoritariamente vacía.</li>
+        <li><strong>Imputar con conocimiento del dominio</strong>: si es un sensor de temperatura, usar la media del día anterior y siguiente.</li>
+        <li><strong>Imputar con la media/mediana</strong> de la variable (introduce ruido).</li>
+        <li><strong>Codificar el "nulo" como categoría</strong> en variables categóricas.</li>
+    </ol>
+
+    <h4>Tratamiento de outliers</h4>
+    <p>Los outliers no se eliminan automáticamente. Hay que entender si:</p>
+    <ul>
+        <li><strong>Es un error</strong> (sensor mal calibrado): se puede ignorar.</li>
+        <li><strong>Es un valor real</strong> (un día especial, un comportamiento legítimo): debe conservarse, quizás aplicando una transformación logarítmica.</li>
+    </ul>
+
+    <h4>Análisis de correlaciones</h4>
+    <p>Antes de modelar, miramos la <strong>matriz de correlación</strong> entre variables:</p>
+    <ul>
+        <li>Variables muy correlacionadas (|r| → 1) son <em>redundantes</em>: contienen la misma información. Una de las dos puede eliminarse.</li>
+        <li>Variables poco correlacionadas (|r| → 0) son <em>complementarias</em>: aportan información distinta y son buenas para el modelo.</li>
+    </ul>
+
+    <div class="callout exam">
+        <span class="callout-label">Distinción importante para el examen</span>
+        <p>Para variables de <strong>entrada entre sí</strong>: queremos que <em>NO estén correlacionadas</em> (información distinta). Para una variable de <strong>entrada respecto a la salida</strong>: queremos que <em>SÍ estén correlacionadas</em> (la entrada explica la salida).</p>
+    </div>
+
+    <h4>Reducción de dimensionalidad: cuándo aplicar</h4>
+    <p>No se reduce dimensionalidad por sistema. Solo se hace cuando:</p>
+    <ul>
+        <li>Hay <strong>limitación de recursos computacionales</strong>.</li>
+        <li>Tenemos <strong>muchas más variables que instancias</strong> (curse of dimensionality).</li>
+        <li>Necesitamos <strong>visualizar</strong> los datos en 2D / 3D (PCA, t-SNE, UMAP).</li>
+    </ul>
+
+    <h4>Variables sesgadas (cesgo)</h4>
+    <div class="callout pitfall">
+        <span class="callout-label">Aspecto ético importante</span>
+        <p>Si vas a entrenar un modelo de contratación, NO incluyas variables como género, raza o nacionalidad — aunque tengan poder predictivo. Eso introduce <strong>sesgos discriminatorios</strong>. Lo mismo aplica a cualquier modelo cuyas decisiones afecten a personas.</p>
+    </div>
+
+    <h4>Data leakage / fuga de datos</h4>
+    <div class="callout exam">
+        <span class="callout-label">Error clásico de novato — pregunta probable</span>
+        <p>El <strong>data leakage</strong> ocurre cuando el conjunto de entrenamiento contiene información que en el momento real de la predicción NO estaría disponible. Ejemplo típico: usar como variable de entrada algo que se calcula a partir de la variable de salida. Resultado: tu modelo da una accuracy del 95% en test pero falla estrepitosamente en producción.</p>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ============================================================ -->
+<!-- BLOQUE 1                                                     -->
+<!-- ============================================================ -->
+<!-- ============================================================ -->
+<section class="bloque">
+    <div class="bloque-label">Bloque 1 · Sesiones 3-5</div>
+    <h1>Aprendizaje<br><em>no supervisado</em></h1>
+    <p class="bloque-desc">Sin etiquetas. El algoritmo busca estructura en los datos por sí mismo: grupos similares, dimensiones dominantes, anomalías. Cuatro familias de clustering y dos técnicas de reducción.</p>
+</section>
+
+<section id="cap1" class="chapter">
+    <div class="chapter-header">
+        <div class="chapter-number">1.1</div>
+        <div class="chapter-title">
+            <div class="chapter-tag">Bloque uno · Capítulo uno</div>
+            <h2>Métodos de clustering jerárquico</h2>
+        </div>
+    </div>
+
+    <p>El clustering jerárquico construye una jerarquía en forma de árbol (dendrograma). Existen dos estrategias opuestas:</p>
+
+    <div class="compare-grid">
+        <div class="compare-card pro">
+            <h4>Aglomerativo (bottom-up)</h4>
+            <p>Cada observación empieza siendo su propio cluster. En cada iteración <strong>fusionamos los dos clusters más cercanos</strong>. Es el más usado.</p>
+        </div>
+        <div class="compare-card con">
+            <h4>Divisivo (top-down)</h4>
+            <p>Partimos de un único cluster con todas las observaciones y lo dividimos. Mucho menos frecuente.</p>
+        </div>
+    </div>
+
+    <h3>Métodos de linkage</h3>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Método</th><th>Definición</th><th>Comportamiento</th></tr></thead>
+            <tbody>
+                <tr><td><code>single</code></td><td>Disimilitud <strong>mínima</strong></td><td>Aísla outliers, encadena clusters, sensible a ruido</td></tr>
+                <tr><td><code>complete</code></td><td>Disimilitud <strong>máxima</strong></td><td>Clusters compactos y similares en tamaño</td></tr>
+                <tr><td><code>average</code></td><td>Disimilitud <strong>media</strong></td><td>Equilibrio entre los anteriores</td></tr>
+                <tr><td><code>ward</code></td><td>Minimiza varianza intra-cluster</td><td>Clusters compactos y esféricos; muy popular</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="callout exam">
+        <span class="callout-label">Pregunta de examen probable</span>
+        <p>La <strong>medida de disimilitud se elige según el tipo de dato</strong>: binario → hamming · continuo → euclidean · texto / vectores dispersos → cosine · datos en grid → cityblock (Manhattan) · datos correlacionados → mahalanobis.</p>
+    </div>
+
+    <h3>El dendrograma</h3>
+    <ul>
+        <li>Las <strong>líneas horizontales</strong> son uniones.</li>
+        <li>Las <strong>líneas verticales</strong> indican qué clusters se unen.</li>
+        <li>La <strong>altura</strong> representa la distancia que se cubrió al hacer la unión.</li>
+    </ul>
+
+    <div class="callout key">
+        <span class="callout-label">Cómo decidir el número de clusters</span>
+        <p>Cortamos el dendrograma con una línea horizontal donde exista <strong>la mayor distancia vertical sin cruzar líneas horizontales</strong>. En el ejemplo del centro comercial, cortamos en d=150 y obtenemos 5 tipos de clientes.</p>
+    </div>
+
+    <h3>Coeficiente de correlación cophenetic</h3>
+    <p>Mide cuán fielmente el dendrograma preserva las distancias originales entre observaciones.</p>
+    <div class="formula">c ∈ [−1, 1] · cuanto más cerca de 1, mejor preserva las distancias</div>
+
+    <pre><code class="language-python">from scipy.cluster.hierarchy import linkage, cophenet
+from scipy.spatial.distance import pdist
+
+Z = linkage(X, method='average', metric='euclidean')
+c, coph_dists = cophenet(Z, pdist(X))</code></pre>
+
+    <h3>Predicción de nuevos elementos</h3>
+    <p>SciPy solo clasifica los elementos existentes. Para predecir un nuevo punto necesitamos el estimador de scikit-learn:</p>
+    <pre><code class="language-python">from sklearn.cluster import AgglomerativeClustering
+
+cluster = AgglomerativeClustering(n_clusters=5, metric='euclidean', linkage='ward')
+labels = cluster.fit_predict(data)</code></pre>
+</section>
+
+<!-- 1.2 K-MEANS -->
+<section id="cap2" class="chapter">
+    <div class="chapter-header">
+        <div class="chapter-number">1.2</div>
+        <div class="chapter-title">
+            <div class="chapter-tag">Bloque uno · Capítulo dos</div>
+            <h2>Clustering por particiones: K-means</h2>
+        </div>
+    </div>
+
+    <p>El K-means divide los datos en <code>k</code> grupos representados por un <strong>centroide</strong>. El usuario debe especificar k.</p>
+
+    <h3>Algoritmo</h3>
+    <ol class="algo-steps">
+        <li><strong>Inicialización:</strong> elegir k centroides aleatorios (o con k-means++).</li>
+        <li><strong>Asignación:</strong> cada observación va al centroide más cercano (distancia euclidiana).</li>
+        <li><strong>Actualización:</strong> recalcular cada centroide como la media de los puntos asignados.</li>
+        <li><strong>Iterar 2 y 3</strong> hasta convergencia.</li>
+    </ol>
+
+    <h3>¿Cómo elegir k?</h3>
+    <div class="compare-grid">
+        <div class="compare-card">
+            <h4>Método del codo (Elbow)</h4>
+            <p>Graficamos la <code>distortion</code> (inercia, <code>km.inertia_</code>) frente a k. Buscamos el codo.</p>
+        </div>
+        <div class="compare-card">
+            <h4>Silhouette</h4>
+            <p>Mide cohesión vs. separación. Rango [−1, 1]. Valores altos = buena separación.</p>
+        </div>
+    </div>
+
+    <div class="callout exam">
+        <span class="callout-label">Mensaje crítico repetido</span>
+        <p>"Las métricas ayudan pero no son infalibles. Siempre haga falta interpretar los datos, además de considerar las métricas". En el ejemplo de los dígitos sabemos que hay 10 clases, pero las métricas sugieren 9 o 13.</p>
+    </div>
+
+    <h3>Las tres limitaciones del K-means (para examen)</h3>
+    <div class="callout pitfall">
+        <span class="callout-label">Las debilidades que GMM resuelve</span>
+        <p><strong>1.</strong> Asume independencia entre variables (covarianza = 0). Usa círculos/esferas y falla con datos estirados.</p>
+        <p><strong>2.</strong> No controla el tamaño de los clusters; viene dado por la posición de los centroides. Tamaños dispares se clasifican mal.</p>
+        <p><strong>3.</strong> Hace hard-classification: asigna cada punto a un único cluster sin matiz.</p>
+    </div>
+
+    <h3>Métricas: intrínsecas vs extrínsecas</h3>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Tipo</th><th>Ejemplos</th><th>Requiere etiquetas?</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Intrínsecas</strong></td><td>Silhouette, Distortion</td><td>No</td></tr>
+                <tr><td><strong>Extrínsecas</strong></td><td>Homogeneidad, Completeness, AMI, ARI</td><td>Sí (comparan con ground truth)</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>Aplicación: compresión de imágenes</h3>
+    <p>Cada píxel se trata como un punto en RGB (3D), y K-means reduce los 16 millones de colores a, digamos, 16. Para datasets grandes se usa <code>MiniBatchKMeans</code>.</p>
+
+    <pre><code class="language-python">from sklearn.cluster import MiniBatchKMeans
+
+data = image / 255.0
+data = data.reshape(h * w, 3)
+
+kmeans = MiniBatchKMeans(16)
+kmeans.fit(data)
+new_colors = kmeans.cluster_centers_[kmeans.predict(data)]</code></pre>
+
+    <div class="callout key">
+        <span class="callout-label">El preprocesamiento puede mejorar el resultado dramáticamente</span>
+        <p>K-means sobre los dígitos: ~80% accuracy. Aplicando t-SNE antes: ~93%. "<em>Daos cuenta de la importancia de preprocesar los datos de una forma adecuada. ¡Que no se os olvide!</em>"</p>
+    </div>
+</section>
+
+<!-- 1.3 DBSCAN -->
+<section id="cap3" class="chapter">
+    <div class="chapter-header">
+        <div class="chapter-number">1.3</div>
+        <div class="chapter-title">
+            <div class="chapter-tag">Bloque uno · Capítulo tres</div>
+            <h2>Clustering por densidad: DBSCAN y Mean-Shift</h2>
+        </div>
+    </div>
+
+    <p>Los métodos basados en densidad detectan zonas con <strong>alta concentración de puntos</strong> separadas por zonas de baja densidad. <em>Son los únicos del curso que detectan outliers de forma natural</em>.</p>
+
+    <h3>DBSCAN</h3>
+    <p><strong>Density-Based Spatial Clustering of Applications with Noise</strong>. Hiperparámetros:</p>
+
+    <div class="cheat-grid">
+        <div class="cheat-card">
+            <h5>eps (ε)</h5>
+            <p>Radio de vecindad. Define cuán cerca deben estar dos puntos para ser vecinos.</p>
+        </div>
+        <div class="cheat-card">
+            <h5>min_samples</h5>
+            <p>Número mínimo de puntos dentro de eps para que un punto sea <em>core</em>.</p>
+        </div>
+    </div>
+
+    <p>Cada punto se clasifica como:</p>
+    <ul>
+        <li><strong>Core point:</strong> tiene al menos min_samples vecinos dentro de eps.</li>
+        <li><strong>Border point:</strong> no es core pero está dentro del eps de un core.</li>
+        <li><strong>Noise / outlier:</strong> ni core ni border. <em>DBSCAN los etiqueta con −1.</em></li>
+    </ul>
+
+    <div class="callout key">
+        <span class="callout-label">Ventaja distintiva — el profesor lo enfatizó</span>
+        <p>"Esta es una característica del DBSCAN que no hemos visto que tenga ningún otro método de clustering hasta el momento, así que <strong>quedaos con ella, pues os puede ser útil en el futuro</strong>".</p>
+    </div>
+
+    <div class="callout exam">
+        <span class="callout-label">Antes de DBSCAN, estandarizar</span>
+        <p>"Recordad que este primer paso [StandardScaler] es <strong>MUY importante</strong> para obtener un agrupamiento correcto." Aplica también a K-means y jerárquico.</p>
+    </div>
+
+    <pre><code class="language-python">from sklearn.preprocessing import StandardScaler
+from sklearn.cluster import DBSCAN
+
+X_scaled = StandardScaler().fit_transform(X)
+dbscan = DBSCAN(eps=0.123, min_samples=2)
+clusters = dbscan.fit_predict(X_scaled)  # -1 = outlier</code></pre>
+
+    <h3>Mean-Shift</h3>
+    <p>Otro método basado en densidad. Desplaza iterativamente cada punto hacia zonas de mayor densidad hasta convergir en los <strong>picos (modas)</strong> de la distribución.</p>
+
+    <div class="callout concept">
+        <span class="callout-label">Hiperparámetro único</span>
+        <p>Mean-Shift solo tiene <strong>bandwidth (h)</strong>. <code>estimate_bandwidth()</code> lo puede calcular automáticamente. A diferencia de K-means y GMM, <em>no hay que especificar el número de clusters</em>.</p>
+    </div>
+
+    <pre><code class="language-python">from sklearn.cluster import MeanShift, estimate_bandwidth
+
+bandwidth = estimate_bandwidth(X, quantile=.1, n_samples=500)
+ms = MeanShift(bandwidth=bandwidth, bin_seeding=True)
+ms.fit(X)
+n_clusters = ms.labels_.max() + 1</code></pre>
+
+    <h3>Aplicación: segmentación de imágenes</h3>
+    <p>Tratando cada píxel como un punto RGB, Mean-Shift agrupa píxeles similares y segmenta regiones automáticamente.</p>
+</section>
+
+<!-- 1.4 GMM -->
+<section id="cap4" class="chapter">
+    <div class="chapter-header">
+        <div class="chapter-number">1.4</div>
+        <div class="chapter-title">
+            <div class="chapter-tag">Bloque uno · Capítulo cuatro</div>
+            <h2>Clustering probabilístico: Gaussian Mixture Models</h2>
+        </div>
+    </div>
+
+    <p>Los <strong>GMM</strong> son la generalización probabilística del K-means. Asumen que los datos provienen de una mezcla de K gaussianas multidimensionales y encuentran sus parámetros (media, covarianza, peso).</p>
+
+    <div class="callout key">
+        <span class="callout-label">Idea central</span>
+        <p>Un GMM no solo agrupa: <strong>modela la distribución de los datos</strong>. Es fundamentalmente un estimador de densidad que, como subproducto, hace clustering.</p>
+    </div>
+
+    <h3>Por qué GMM supera al K-means</h3>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Debilidad K-means</th><th>Solución GMM</th></tr></thead>
+            <tbody>
+                <tr><td>Clusters esféricos</td><td>Elipsoidales vía matriz de covarianza</td></tr>
+                <tr><td>Tamaños fijos</td><td>Cada componente tiene peso π<sub>k</sub> independiente</td></tr>
+                <tr><td>Hard classification</td><td>Soft: <code>predict_proba()</code> devuelve probabilidades</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>Expectation–Maximization (EM)</h3>
+    <ol class="algo-steps">
+        <li><strong>Inicialización:</strong> estimar μ<sub>k</sub> y Σ<sub>k</sub> de cada componente.</li>
+        <li><strong>Paso E:</strong> calcular las responsabilidades ẑ<sub>ik</sub> (probabilidad de cada punto de pertenecer a cada componente).</li>
+        <li><strong>Paso M:</strong> actualizar π<sub>k</sub>, μ<sub>k</sub>, Σ<sub>k</sub> usando esos pesos.</li>
+        <li><strong>Iterar</strong> hasta que la log-verosimilitud cambie menos que un umbral.</li>
+    </ol>
+
+    <h3>covariance_type</h3>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Valor</th><th>Matriz de covarianza</th><th>Implicación</th></tr></thead>
+            <tbody>
+                <tr><td><code>spherical</code></td><td>Diagonal con valores iguales</td><td>≈ K-means</td></tr>
+                <tr><td><code>diag</code></td><td>Solo diagonal no nula</td><td>Ejes paralelos a los originales</td></tr>
+                <tr><td><code>tied</code></td><td>Igual para todas las componentes</td><td>Mismas formas, distintas posiciones</td></tr>
+                <tr><td><code>full</code></td><td>Sin restricciones</td><td>Máxima flexibilidad</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <pre><code class="language-python">from sklearn.mixture import GaussianMixture
+
+gmm = GaussianMixture(n_components=3, covariance_type='full', random_state=42)
+gmm.fit(X)
+
+labels = gmm.predict(X)
+probs  = gmm.predict_proba(X)</code></pre>
+
+    <h3>AIC y BIC</h3>
+    <div class="formula">AIC = 2k − 2ln(L̂) · BIC = k·ln(n) − 2ln(L̂)</div>
+    <p>Ambos se minimizan. <strong>BIC penaliza más la complejidad</strong>, por lo que recomienda modelos más simples.</p>
+
+    <div class="callout exam">
+        <span class="callout-label">Distinción importante</span>
+        <p>El número de componentes que minimiza AIC/BIC mide cuán bien GMM funciona <strong>como estimador de densidad</strong>, no como algoritmo de clustering.</p>
+    </div>
+
+    <h3>GMM como modelo generativo</h3>
+    <p>Una vez entrenado, podemos muestrear del modelo para generar datos sintéticos:</p>
+    <pre><code class="language-python">data_new, y_new = gmm.sample(100)</code></pre>
+</section>
+
+<!-- 1.5 PCA -->
+<section id="cap5" class="chapter">
+    <div class="chapter-header">
+        <div class="chapter-number">1.5</div>
+        <div class="chapter-title">
+            <div class="chapter-tag">Bloque uno · Capítulo cinco</div>
+            <h2>Análisis de Componentes Principales (PCA)</h2>
+        </div>
+    </div>
+
+    <p>PCA es una técnica de <strong>reducción lineal</strong>. Encuentra un nuevo sistema de coordenadas donde los ejes están ordenados por varianza capturada.</p>
+
+    <h3>Algoritmo paso a paso</h3>
+    <ol class="algo-steps">
+        <li><strong>Centrar los datos:</strong> restar la media de cada variable.</li>
+        <li><strong>Matriz de covarianza</strong> de los datos centrados.</li>
+        <li><strong>Eigendecomposition:</strong> autovalores y autovectores.</li>
+        <li><strong>Ordenar</strong> autovectores por autovalor decreciente.</li>
+        <li><strong>Proyectar</strong> los datos sobre los primeros K autovectores.</li>
+    </ol>
+
+    <pre><code class="language-python">from sklearn.decomposition import PCA
+from sklearn.preprocessing import StandardScaler
+
+Xs = StandardScaler().fit_transform(X)  # ¡imprescindible!
+pca = PCA(n_components=2)
+X_proj = pca.fit_transform(Xs)
+
+pca.components_              # autovectores (PCs)
+pca.explained_variance_      # autovalores
+pca.explained_variance_ratio_  # proporción</code></pre>
+
+    <div class="callout exam">
+        <span class="callout-label">Paso obligatorio antes de PCA</span>
+        <p>Datos <strong>centrados y estandarizados</strong>. Sin este paso, las variables con rangos mayores dominan artificialmente las componentes.</p>
+    </div>
+
+    <h3>PCA ≠ Regresión lineal</h3>
+    <div class="compare-grid">
+        <div class="compare-card pro">
+            <h4>PCA</h4>
+            <p>Minimiza el error de <strong>proyección perpendicular</strong>. Trata todas las variables simétricamente: no hay X ni Y.</p>
+        </div>
+        <div class="compare-card con">
+            <h4>Regresión Lineal</h4>
+            <p>Minimiza el error <strong>vertical</strong> de predicción. Asimétrica: hay una variable dependiente.</p>
+        </div>
+    </div>
+
+    <h3>Eigenfaces</h3>
+    <p>Caso clásico: el dataset Olivetti contiene 400 caras de 64×64 píxeles (4096 dimensiones). Con 64 componentes PCA, retenemos el <strong>89.7%</strong> de la varianza. Cada componente es una "cara base" (eigenface) que captura una variación dominante.</p>
+
+    <h3>Reconstrucción</h3>
+    <pre><code class="language-python">X_proj     = pca.fit_transform(X)              # 4096 → 64
+X_inv_proj = pca.inverse_transform(X_proj)     # vuelta a 4096</code></pre>
+</section>
+
+<!-- 1.6 FEATURE SELECTION -->
+<section id="cap6" class="chapter">
+    <div class="chapter-header">
+        <div class="chapter-number">1.6</div>
+        <div class="chapter-title">
+            <div class="chapter-tag">Bloque uno · Capítulo seis</div>
+            <h2>Selección de características mediante clustering</h2>
+        </div>
+    </div>
+
+    <p>Aplicar técnicas de clustering y PCA <strong>sobre las variables, no sobre los registros</strong>, para decidir qué características conservar.</p>
+
+    <div class="callout key">
+        <span class="callout-label">Truco fundamental</span>
+        <p>Se <strong>transpone el dataset</strong>: las características originales pasan a ser "instancias". Al agrupar las nuevas instancias agrupamos variables originales: las redundantes pueden descartarse.</p>
+    </div>
+
+    <h3>Flujo completo</h3>
+    <ol class="algo-steps">
+        <li>Transponer el dataset (variables ↔ instancias).</li>
+        <li>Normalizar con MinMaxScaler o StandardScaler.</li>
+        <li>Explorar correlaciones para detectar redundancia.</li>
+        <li>Aplicar PCA para visualizar variables en 2D.</li>
+        <li>Clustering jerárquico (single link) para identificar grupos de variables.</li>
+        <li>DBSCAN para detectar outliers (variables únicas).</li>
+        <li>Seleccionar: un representante de cada grupo + todas las outliers.</li>
+    </ol>
+
+    <div class="callout concept">
+        <span class="callout-label">¿Por qué single linkage aquí?</span>
+        <p>Single linkage <strong>aísla los puntos alejados</strong>. Aquí queremos identificar variables aisladas (outliers en el espacio de variables) porque son las más informativas.</p>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ============================================================ -->
+<!-- BLOQUE 2                                                     -->
+<!-- ============================================================ -->
+<!-- ============================================================ -->
+<section class="bloque">
+    <div class="bloque-label">Bloque 2 · Sesiones 6-8</div>
+    <h1>Aprendizaje<br><em>supervisado</em></h1>
+    <p class="bloque-desc">Con etiquetas. El algoritmo aprende un mapeo entrada → salida a partir de ejemplos. Clasificación si la salida es discreta, regresión si es continua. Es el bloque en el que evaluar resultados es directo (tenemos ground truth).</p>
+</section>
+
+<!-- 2.1 TRAIN/TEST -->
+<section id="cap7" class="chapter">
+    <div class="chapter-header">
+        <div class="chapter-number">2.1</div>
+        <div class="chapter-title">
+            <div class="chapter-tag">Bloque dos · Capítulo uno</div>
+            <h2>Train/Test split y validación cruzada</h2>
+        </div>
+    </div>
+
+    <p>En el supervisado disponemos de etiquetas, así que podemos <strong>medir cuán bien predice nuestro modelo</strong>. Pero hay que medirlo <em>correctamente</em>.</p>
+
+    <h3>El reparto fundamental</h3>
+    <ul>
+        <li><strong>Conjunto de entrenamiento (training):</strong> ~70-80% de los datos. El modelo aprende de aquí.</li>
+        <li><strong>Conjunto de test:</strong> ~20-30%. <em>Reservado, intocable</em>. Solo se usa al final para medir el rendimiento real.</li>
+        <li><strong>Conjunto de validación:</strong> opcional, para ajustar hiperparámetros sin tocar el test.</li>
+    </ul>
+
+    <pre><code class="language-python">from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.2,
+    random_state=42,
+    stratify=y       # mantener proporción de clases
+)</code></pre>
+
+    <div class="callout exam">
+        <span class="callout-label">Data leakage — el error capital</span>
+        <p>Si datos del conjunto de test se filtran al entrenamiento (porque normalizaste con la media de TODO el dataset, por ejemplo), tendrás una accuracy artificialmente alta que no se replicará en producción. <strong>Nunca toques el test hasta el final</strong>. Calcular escaladores, imputaciones, transformaciones — todo con SOLO el train.</p>
+    </div>
+
+    <h3>Validación cruzada (k-fold)</h3>
+    <p>Para evaluar un modelo de forma más robusta, dividimos el train en k partes (típicamente k=5 o 10) y entrenamos k veces, usando cada vez una parte distinta como validación. La métrica final es la media.</p>
+
+    <pre><code class="language-python">from sklearn.model_selection import cross_val_score, KFold
+
+cv = KFold(n_splits=5, shuffle=True, random_state=42)
+scores = cross_val_score(model, X_train, y_train, cv=cv, scoring='accuracy')
+print(f"{scores.mean():.3f} ± {scores.std():.3f}")</code></pre>
+
+    <div class="callout concept">
+        <span class="callout-label">Variantes útiles</span>
+        <p><strong>StratifiedKFold:</strong> mantiene la proporción de clases en cada fold. Recomendado en clasificación.</p>
+        <p><strong>TimeSeriesSplit:</strong> respeta el orden temporal. <em>Imprescindible</em> en series temporales — un fold de validación no puede contener fechas anteriores al de entrenamiento.</p>
+    </div>
+
+    <h3>Underfitting vs Overfitting</h3>
+    <div class="compare-grid">
+        <div class="compare-card con">
+            <h4>Underfitting (subajuste)</h4>
+            <p>El modelo es demasiado simple. Falla tanto en train como en test. <em>Solución:</em> modelo más complejo, más features.</p>
+        </div>
+        <div class="compare-card con">
+            <h4>Overfitting (sobreajuste)</h4>
+            <p>El modelo ha memorizado el train. Funciona perfecto en train pero falla en test. <em>Solución:</em> regularización, más datos, modelo más simple, validación cruzada.</p>
+        </div>
+    </div>
+</section>
+
+<!-- 2.2 KNN -->
+<section id="cap8" class="chapter">
+    <div class="chapter-header">
+        <div class="chapter-number">2.2</div>
+        <div class="chapter-title">
+            <div class="chapter-tag">Bloque dos · Capítulo dos</div>
+            <h2>K-Nearest Neighbors (K-NN)</h2>
+        </div>
+    </div>
+
+    <p>El algoritmo más sencillo del bloque 2. <strong>No hay entrenamiento</strong>: el modelo es la propia base de datos.</p>
+
+    <h3>Cómo funciona</h3>
+    <ol class="algo-steps">
+        <li>Recibimos una nueva instancia que queremos clasificar.</li>
+        <li>Calculamos su distancia a TODAS las instancias del conjunto de entrenamiento.</li>
+        <li>Tomamos las k instancias más cercanas (los k vecinos).</li>
+        <li><strong>Clasificación:</strong> moda (clase mayoritaria entre los vecinos). <strong>Regresión:</strong> media de los valores de los vecinos.</li>
+    </ol>
+
+    <h3>Hiperparámetros principales</h3>
+    <div class="cheat-grid">
+        <div class="cheat-card">
+            <h5>k (n_neighbors)</h5>
+            <p>Número de vecinos. <strong>k pequeño:</strong> sensible a ruido, fronteras de decisión erráticas. <strong>k grande:</strong> fronteras suavizadas pero menos precisas.</p>
+        </div>
+        <div class="cheat-card">
+            <h5>metric</h5>
+            <p>Distancia: <code>euclidean</code>, <code>manhattan</code>, <code>minkowski</code>, <code>hamming</code>...</p>
+        </div>
+        <div class="cheat-card">
+            <h5>weights</h5>
+            <p><code>uniform</code> (todos los vecinos pesan igual) o <code>distance</code> (vecinos cercanos pesan más).</p>
+        </div>
+    </div>
+
+    <div class="callout exam">
+        <span class="callout-label">Heurística para elegir k</span>
+        <p>El profesor mencionó la regla "raíz cuadrada de la cantidad de instancias" como punto de partida. En la práctica se prueban varios valores con cross-validation y se elige el de mejor performance.</p>
+    </div>
+
+    <pre><code class="language-python">from sklearn.neighbors import KNeighborsClassifier
+
+knn = KNeighborsClassifier(n_neighbors=5, weights='distance', metric='euclidean')
+knn.fit(X_train, y_train)
+y_pred = knn.predict(X_test)</code></pre>
+
+    <h3>Limitaciones</h3>
+    <div class="callout pitfall">
+        <span class="callout-label">Cuándo NO usar K-NN</span>
+        <p><strong>1. Cálculo lento en predicción:</strong> hay que recorrer todo el dataset cada vez. Inviable con millones de instancias.</p>
+        <p><strong>2. Sensible al ruido:</strong> con k pequeño, un solo outlier mal etiquetado puede contaminar predicciones.</p>
+        <p><strong>3. Maldición de la dimensionalidad:</strong> en muchas dimensiones, todas las distancias se parecen.</p>
+        <p><strong>4. Requiere normalización:</strong> al usar distancias, variables con rangos distintos sesgan el resultado. <em>Estandarizar siempre antes</em>.</p>
+    </div>
+</section>
+
+<!-- 2.3 ARBOLES DE DECISION -->
+<section id="cap9" class="chapter">
+    <div class="chapter-header">
+        <div class="chapter-number">2.3</div>
+        <div class="chapter-title">
+            <div class="chapter-tag">Bloque dos · Capítulo tres</div>
+            <h2>Árboles de decisión</h2>
+        </div>
+    </div>
+
+    <p>Estructura jerárquica donde cada nodo interno es una pregunta sobre una variable, cada rama es una respuesta y cada hoja es una predicción. Son <strong>interpretables</strong>: puedes leer las reglas directamente.</p>
+
+    <h3>Cómo se construye</h3>
+    <ol class="algo-steps">
+        <li>Empezamos con todos los datos en un nodo raíz.</li>
+        <li>Buscamos la <strong>mejor pregunta</strong> (variable + umbral) que divida los datos en grupos lo más puros posible.</li>
+        <li>Aplicamos esa división y recursivamente repetimos en cada hijo.</li>
+        <li>Paramos cuando: un nodo es puro, alcanza profundidad máxima, o tiene muy pocas muestras.</li>
+    </ol>
+
+    <h3>Criterios de pureza</h3>
+    <div class="cheat-grid">
+        <div class="cheat-card">
+            <h5>Gini (clasificación)</h5>
+            <p>Mide la probabilidad de clasificar mal una muestra elegida al azar. 0 = nodo puro.</p>
+        </div>
+        <div class="cheat-card">
+            <h5>Entropía / Information Gain</h5>
+            <p>Cuánta incertidumbre se reduce al hacer la división. Concepto de teoría de la información.</p>
+        </div>
+        <div class="cheat-card">
+            <h5>MSE (regresión)</h5>
+            <p>Error cuadrático medio dentro del nodo. La división óptima minimiza este error.</p>
+        </div>
+    </div>
+
+    <h3>El problema del crecimiento descontrolado</h3>
+    <div class="callout pitfall">
+        <span class="callout-label">Overfitting de árboles</span>
+        <p>Si dejamos al árbol crecer sin control, acabará teniendo una hoja por cada instancia del training y memorizará el dataset perfectamente. Predicción en train: 100%. Predicción en test: pésima.</p>
+    </div>
+
+    <h3>Hiperparámetros para controlar el crecimiento</h3>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Parámetro</th><th>Significado</th><th>Efecto</th></tr></thead>
+            <tbody>
+                <tr><td><code>max_depth</code></td><td>Profundidad máxima del árbol</td><td>Pequeño = underfit, grande = overfit</td></tr>
+                <tr><td><code>min_samples_split</code></td><td>Mín. muestras para dividir un nodo</td><td>Grande = más conservador</td></tr>
+                <tr><td><code>min_samples_leaf</code></td><td>Mín. muestras en una hoja</td><td>Suaviza fronteras</td></tr>
+                <tr><td><code>max_features</code></td><td>Máx. variables consideradas en cada split</td><td>Aleatoriedad, base de Random Forest</td></tr>
+                <tr><td><code>ccp_alpha</code></td><td>Cost-complexity pruning</td><td>Poda automática</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <pre><code class="language-python">from sklearn.tree import DecisionTreeClassifier, plot_tree
+
+tree = DecisionTreeClassifier(
+    criterion='gini',
+    max_depth=5,
+    min_samples_leaf=10,
+    random_state=42
+)
+tree.fit(X_train, y_train)
+
+# Importancia de cada variable
+importances = pd.Series(tree.feature_importances_, index=X.columns)</code></pre>
+
+    <h3>Ventajas e inconvenientes</h3>
+    <div class="compare-grid">
+        <div class="compare-card pro">
+            <h4>Ventajas</h4>
+            <p>Interpretables (se pueden leer las reglas). No requieren normalización. Manejan variables categóricas y numéricas mezcladas. Capturan interacciones no lineales.</p>
+        </div>
+        <div class="compare-card con">
+            <h4>Desventajas</h4>
+            <p>Inestables (un cambio pequeño en los datos cambia mucho el árbol). Tienden al overfit. Difíciles de actualizar incrementalmente. Sesgo hacia variables con muchos valores únicos.</p>
+        </div>
+    </div>
+</section>
+
+<!-- 2.4 RANDOM FOREST -->
+<section id="cap10" class="chapter">
+    <div class="chapter-header">
+        <div class="chapter-number">2.4</div>
+        <div class="chapter-title">
+            <div class="chapter-tag">Bloque dos · Capítulo cuatro</div>
+            <h2>Random Forest y métodos de ensemble</h2>
+        </div>
+    </div>
+
+    <p>Un único árbol es inestable. La idea del <strong>ensemble</strong>: entrenar muchos árboles distintos y combinar sus predicciones. La diversidad cancela los errores individuales.</p>
+
+    <h3>Bagging: la base</h3>
+    <ol class="algo-steps">
+        <li>De los datos originales (n instancias), extraemos N muestras con reemplazo (bootstrap), cada una con n instancias.</li>
+        <li>Entrenamos un árbol con cada muestra. Los árboles serán distintos porque ven datos distintos.</li>
+        <li>Para predecir: <strong>votación mayoritaria</strong> en clasificación, <strong>media</strong> en regresión.</li>
+    </ol>
+
+    <h3>Random Forest = Bagging + aleatoriedad de variables</h3>
+    <p>Random Forest añade una segunda fuente de aleatoriedad: <strong>en cada split, solo se considera un subconjunto aleatorio de variables</strong>. Esto descorrela aún más los árboles.</p>
+
+    <pre><code class="language-python">from sklearn.ensemble import RandomForestClassifier
+
+rf = RandomForestClassifier(
+    n_estimators=100,         # número de árboles
+    max_features='sqrt',      # √n variables por split
+    max_depth=None,
+    min_samples_leaf=2,
+    n_jobs=-1,                # usar todos los núcleos
+    random_state=42
+)
+rf.fit(X_train, y_train)</code></pre>
+
+    <div class="callout key">
+        <span class="callout-label">Por qué Random Forest casi siempre gana</span>
+        <p>Random Forest reduce la varianza del modelo (sobre-ajuste) sin aumentar el sesgo significativamente. <strong>Es difícil que sobreajuste</strong> porque cada árbol ve datos y variables distintas. Es el "default sensato" en muchos problemas tabulares.</p>
+    </div>
+
+    <h3>Boosting: alternativa al bagging</h3>
+    <p>El profesor mencionó este enfoque. En lugar de entrenar árboles en paralelo, los entrena <em>secuencialmente</em>: cada nuevo árbol intenta corregir los errores del anterior.</p>
+    <ul>
+        <li><strong>AdaBoost:</strong> reasigna pesos a las instancias mal clasificadas.</li>
+        <li><strong>Gradient Boosting:</strong> ajusta cada árbol al gradiente del error residual.</li>
+        <li><strong>XGBoost / LightGBM / CatBoost:</strong> implementaciones modernas optimizadas. Suelen ganar competiciones de Kaggle.</li>
+    </ul>
+
+    <div class="callout concept">
+        <span class="callout-label">Bagging vs Boosting</span>
+        <p><strong>Bagging</strong> (Random Forest) reduce <em>varianza</em>: combate el overfitting. Árboles independientes y profundos.</p>
+        <p><strong>Boosting</strong> (XGBoost) reduce <em>sesgo</em>: combate el underfitting. Árboles débiles y secuenciales.</p>
+    </div>
+</section>
+
+<!-- 2.5 SVM -->
+<section id="cap11" class="chapter">
+    <div class="chapter-header">
+        <div class="chapter-number">2.5</div>
+        <div class="chapter-title">
+            <div class="chapter-tag">Bloque dos · Capítulo cinco</div>
+            <h2>Máquinas de Vectores de Soporte (SVM)</h2>
+        </div>
+    </div>
+
+    <p>SVM busca el <strong>hiperplano que separa las clases con el máximo margen posible</strong>. La frontera de decisión queda lo más alejada que se pueda de los puntos de cada clase.</p>
+
+    <h3>Conceptos clave</h3>
+    <ul>
+        <li><strong>Hiperplano separador:</strong> la frontera de decisión.</li>
+        <li><strong>Margen:</strong> distancia entre el hiperplano y los puntos más cercanos de cada clase.</li>
+        <li><strong>Vectores de soporte:</strong> los puntos exactamente en el borde del margen. Son los únicos que definen el hiperplano; el resto podría eliminarse y el modelo no cambiaría.</li>
+    </ul>
+
+    <h3>Datos no separables linealmente: el truco del kernel</h3>
+    <p>Si los datos no se pueden separar con una recta/plano, SVM los <strong>proyecta a un espacio de mayor dimensión</strong> donde sí se puedan separar. Esto se hace mediante <em>kernels</em>:</p>
+
+    <div class="cheat-grid">
+        <div class="cheat-card">
+            <h5>linear</h5>
+            <p>Sin transformación. Para datos ya separables linealmente o muy alta dimensión.</p>
+        </div>
+        <div class="cheat-card">
+            <h5>poly</h5>
+            <p>Polinómico. Captura interacciones no lineales pero controlables.</p>
+        </div>
+        <div class="cheat-card">
+            <h5>rbf (radial basis function)</h5>
+            <p>El kernel "default". Muy flexible. Hiperparámetro <code>gamma</code> controla la "anchura" del kernel.</p>
+        </div>
+        <div class="cheat-card">
+            <h5>sigmoid</h5>
+            <p>Inspirado en redes neuronales. Menos común.</p>
+        </div>
+    </div>
+
+    <h3>Hiperparámetros principales</h3>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Parámetro</th><th>Significado</th></tr></thead>
+            <tbody>
+                <tr><td><code>C</code></td><td>Penalización de errores. Pequeño = margen amplio + más errores; grande = margen estrecho + clasifica perfecto el train (riesgo de overfit).</td></tr>
+                <tr><td><code>kernel</code></td><td>Tipo de transformación: linear, poly, rbf, sigmoid.</td></tr>
+                <tr><td><code>gamma</code></td><td>Específico de rbf/poly. Pequeño = frontera suave; grande = frontera ondulada (overfit).</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <pre><code class="language-python">from sklearn.svm import SVC
+from sklearn.preprocessing import StandardScaler
+
+X_train_s = StandardScaler().fit_transform(X_train)
+svm = SVC(kernel='rbf', C=1.0, gamma='scale', random_state=42)
+svm.fit(X_train_s, y_train)</code></pre>
+
+    <div class="callout key">
+        <span class="callout-label">SVM brilla cuando</span>
+        <p>Tenemos <strong>muchas variables y pocas instancias</strong> (ej. expresión génica, clasificación de texto, reconocimiento facial). El profesor enseña el ejemplo de clasificar caras de políticos donde SVM funciona "muy muy muy muy bien".</p>
+    </div>
+</section>
+
+<!-- 2.6 METRICAS -->
+<section id="cap12" class="chapter">
+    <div class="chapter-header">
+        <div class="chapter-number">2.6</div>
+        <div class="chapter-title">
+            <div class="chapter-tag">Bloque dos · Capítulo seis</div>
+            <h2>Métricas y manejo de clases desbalanceadas</h2>
+        </div>
+    </div>
+
+    <h3>Métricas para clasificación binaria</h3>
+
+    <p>Partimos de la <strong>matriz de confusión</strong>:</p>
+
+    <div class="formula">
+        TP (verdaderos positivos) · FP (falsos positivos)<br>
+        FN (falsos negativos) · TN (verdaderos negativos)
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Métrica</th><th>Fórmula</th><th>Cuándo importa</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Accuracy</strong></td><td>(TP+TN) / total</td><td>Clases balanceadas. Engañosa con desbalance.</td></tr>
+                <tr><td><strong>Precision</strong></td><td>TP / (TP+FP)</td><td>Cuando los falsos positivos son caros (ej. spam).</td></tr>
+                <tr><td><strong>Recall (sensibilidad)</strong></td><td>TP / (TP+FN)</td><td>Cuando los falsos negativos son caros (ej. cáncer).</td></tr>
+                <tr><td><strong>F1-score</strong></td><td>2·P·R / (P+R)</td><td>Balance entre precision y recall.</td></tr>
+                <tr><td><strong>ROC AUC</strong></td><td>Área bajo curva ROC</td><td>Comparar modelos independientemente del umbral.</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>Métricas para regresión</h3>
+    <div class="cheat-grid">
+        <div class="cheat-card">
+            <h5>MAE</h5>
+            <p>Mean Absolute Error. Promedio de errores absolutos. Robusto a outliers.</p>
+        </div>
+        <div class="cheat-card">
+            <h5>MSE / RMSE</h5>
+            <p>Mean Squared Error / su raíz. Penaliza más los errores grandes. Útil cuando queremos evitarlos.</p>
+        </div>
+        <div class="cheat-card">
+            <h5>R²</h5>
+            <p>Coeficiente de determinación. Proporción de varianza explicada. 1 = perfecto, 0 = no mejor que la media.</p>
+        </div>
+        <div class="cheat-card">
+            <h5>MAPE</h5>
+            <p>Mean Absolute Percentage Error. Error relativo. Útil cuando importa el porcentaje, no el valor absoluto.</p>
+        </div>
+    </div>
+
+    <h3>El problema del desbalance de clases</h3>
+    <div class="callout pitfall">
+        <span class="callout-label">El profesor lo ilustra así</span>
+        <p>"Imagina que tenemos 99 gatos y solo un perro. Yo tengo un mismo modelo, simplemente a todas las instancias les digo que es un gato. Tengo un 99% de accuracy y mi modelo es absolutamente inútil." La accuracy puede ser <strong>tremendamente engañosa</strong> con clases desbalanceadas.</p>
+    </div>
+
+    <h3>Técnicas para manejar el desbalance</h3>
+    <div class="compare-grid">
+        <div class="compare-card pro">
+            <h4>Oversampling</h4>
+            <p>Crear más instancias de la clase minoritaria. <strong>Random oversampling</strong>: clones. <strong>SMOTE</strong>: instancias sintéticas interpolando vecinos.</p>
+        </div>
+        <div class="compare-card pro">
+            <h4>Undersampling</h4>
+            <p>Eliminar instancias de la clase mayoritaria. Pierde información pero conserva la "pureza" de los datos.</p>
+        </div>
+    </div>
+
+    <div class="callout exam">
+        <span class="callout-label">Posición del profesor sobre SMOTE</span>
+        <p>"Yo no lo suelo utilizar porque generar instancias sintéticas no termina de ser correcto. Siempre intento mantener la información perfecta y nunca voy a intentar ajustar inventando cosas". Su preferencia: undersampling o usar métricas que tomen en cuenta el desbalance (F1, AUC) en lugar de cambiar los datos.</p>
+    </div>
+
+    <h3>Otras estrategias</h3>
+    <ul>
+        <li><strong>class_weight='balanced'</strong> en sklearn: pondera más las clases minoritarias en la función de pérdida.</li>
+        <li><strong>Ajustar el umbral de decisión</strong>: en lugar de 0.5, mover el umbral para optimizar precision/recall según el problema.</li>
+        <li><strong>Métricas adecuadas</strong>: F1, AUC, recall — nunca solo accuracy.</li>
+    </ul>
+</section>
+
+<!-- ============================================================ -->
+<!-- ============================================================ -->
+<!-- BLOQUE 3                                                     -->
+<!-- ============================================================ -->
+<!-- ============================================================ -->
+<section class="bloque">
+    <div class="bloque-label">Bloque 3 · Sesiones 9-11</div>
+    <h1>Otras<br><em>técnicas</em></h1>
+    <p class="bloque-desc">Optimización de hiperparámetros (grid, random, genéticos) y la familia de redes neuronales (perceptrón, MLP, deep learning con CNN). El bloque más exploratorio del curso.</p>
+</section>
+
+<!-- 3.1 HIPERPARAMETROS -->
+<section id="cap13" class="chapter">
+    <div class="chapter-header">
+        <div class="chapter-number">3.1</div>
+        <div class="chapter-title">
+            <div class="chapter-tag">Bloque tres · Capítulo uno</div>
+            <h2>Optimización de hiperparámetros</h2>
+        </div>
+    </div>
+
+    <p>Los <strong>hiperparámetros</strong> son las configuraciones que el usuario fija ANTES de entrenar (k en KNN, max_depth en árboles, C en SVM, etc.), a diferencia de los <em>parámetros</em> que aprende el modelo automáticamente (los pesos).</p>
+
+    <p>Encontrar los mejores hiperparámetros suele requerir entrenar muchos modelos con configuraciones distintas. El profesor presenta tres estrategias.</p>
+
+    <h3>Grid Search (búsqueda en cuadrícula)</h3>
+    <p>Probamos <strong>todas las combinaciones</strong> posibles dentro de un grid definido.</p>
+
+    <pre><code class="language-python">from sklearn.model_selection import GridSearchCV
+
+param_grid = {
+    'n_estimators': [50, 100, 200],
+    'max_depth': [5, 10, 20, None],
+    'min_samples_leaf': [1, 2, 5]
+}
+
+gs = GridSearchCV(
+    RandomForestClassifier(),
+    param_grid,
+    cv=5,
+    scoring='accuracy',
+    n_jobs=-1
+)
+gs.fit(X_train, y_train)
+print(gs.best_params_, gs.best_score_)</code></pre>
+
+    <div class="compare-grid">
+        <div class="compare-card pro">
+            <h4>Ventaja</h4>
+            <p>Sistemático, garantiza encontrar la mejor combinación dentro del grid.</p>
+        </div>
+        <div class="compare-card con">
+            <h4>Desventaja</h4>
+            <p>Coste computacional explosivo. 4 hiperparámetros con 5 valores cada uno = 625 modelos a entrenar.</p>
+        </div>
+    </div>
+
+    <h3>Random Search (búsqueda aleatoria)</h3>
+    <p>En lugar de probar todas las combinaciones, <strong>muestrea aleatoriamente</strong> un número fijo de combinaciones.</p>
+
+    <pre><code class="language-python">from sklearn.model_selection import RandomizedSearchCV
+from scipy.stats import randint, uniform
+
+param_dist = {
+    'n_estimators': randint(50, 500),
+    'max_depth': randint(3, 30),
+    'max_features': uniform(0.1, 0.9)
+}
+
+rs = RandomizedSearchCV(
+    RandomForestClassifier(),
+    param_dist,
+    n_iter=50,             # solo 50 combinaciones
+    cv=5,
+    n_jobs=-1
+)
+rs.fit(X_train, y_train)</code></pre>
+
+    <div class="callout key">
+        <span class="callout-label">Por qué Random Search a menudo gana a Grid Search</span>
+        <p>Si pocos hiperparámetros son realmente importantes, Random Search los explora más profundamente con menos esfuerzo total. Estudio clásico de Bergstra & Bengio: Random Search encuentra modelos comparables o mejores que Grid Search con una fracción del coste.</p>
+    </div>
+
+    <h3>Estrategia mixta</h3>
+    <p>El profesor sugiere un workflow combinado:</p>
+    <ol>
+        <li>Random Search amplio para localizar la zona prometedora del espacio.</li>
+        <li>Grid Search fino centrado en esa zona para refinar.</li>
+    </ol>
+
+    <h3>Aprendizaje contextual: learning rate y momentum</h3>
+    <p>En modelos iterativos (descenso por gradiente, redes neuronales), dos hiperparámetros aparecen siempre:</p>
+    <ul>
+        <li><strong>Learning rate (tasa de aprendizaje):</strong> tamaño del paso al actualizar los pesos. Pequeño = aprendizaje lento pero preciso (puede quedarse en mínimos locales). Grande = explora rápido pero puede no converger.</li>
+        <li><strong>Momentum:</strong> cuánto del paso anterior se conserva. Ayuda a escapar de mínimos locales y suaviza la trayectoria.</li>
+    </ul>
+
+    <div class="callout concept">
+        <span class="callout-label">Estrategia habitual</span>
+        <p>Empezar con learning rate alto (fase de <em>exploración</em>) y reducirlo progresivamente (fase de <em>explotación</em>). Esto es un <em>learning rate schedule</em>.</p>
+    </div>
+</section>
+
+<!-- 3.2 GENETIC ALGORITHMS -->
+<section id="cap14" class="chapter">
+    <div class="chapter-header">
+        <div class="chapter-number">3.2</div>
+        <div class="chapter-title">
+            <div class="chapter-tag">Bloque tres · Capítulo dos</div>
+            <h2>Algoritmos genéticos</h2>
+        </div>
+    </div>
+
+    <p>Los algoritmos genéticos son <strong>algoritmos de optimización inspirados en la evolución biológica</strong>. Sirven para muchas cosas, pero en el contexto del curso se usan para optimizar hiperparámetros cuando el espacio es enorme.</p>
+
+    <div class="callout quote">
+        <span class="callout-label">El profesor lo presenta así</span>
+        <p>"Empezamos a entrar en la parte de la asignatura que más me gusta. Los genéticos son principalmente un algoritmo de optimización... como evolucionan las cadenas de ADN".</p>
+    </div>
+
+    <h3>Vocabulario</h3>
+    <div class="cheat-grid">
+        <div class="cheat-card">
+            <h5>Cromosoma</h5>
+            <p>Una solución candidata al problema. Cada posición codifica algo (ej. valor de un hiperparámetro).</p>
+        </div>
+        <div class="cheat-card">
+            <h5>Gen</h5>
+            <p>Cada celda/posición del cromosoma.</p>
+        </div>
+        <div class="cheat-card">
+            <h5>Población</h5>
+            <p>Conjunto de cromosomas (soluciones candidatas) en la generación actual.</p>
+        </div>
+        <div class="cheat-card">
+            <h5>Función fitness</h5>
+            <p>Mide cuán buena es una solución. Ej: la accuracy del modelo entrenado con esos hiperparámetros.</p>
+        </div>
+    </div>
+
+    <h3>El ciclo evolutivo</h3>
+    <ol class="algo-steps">
+        <li><strong>Inicialización:</strong> generar una población aleatoria de N cromosomas.</li>
+        <li><strong>Evaluación:</strong> calcular el fitness de cada cromosoma.</li>
+        <li><strong>Selección:</strong> elegir los "padres" para la siguiente generación. Los más aptos tienen más probabilidad de ser elegidos (ej. método ruleta).</li>
+        <li><strong>Cruce (crossover):</strong> combinar dos padres para producir hijos. Ejemplo: punto de corte y mezclar.</li>
+        <li><strong>Mutación:</strong> alterar aleatoriamente algún gen con probabilidad baja. Mantiene la diversidad.</li>
+        <li><strong>Reemplazo:</strong> formar la nueva generación. Volver al paso 2.</li>
+    </ol>
+
+    <p>Tras muchas generaciones, los mejores cromosomas convergen hacia soluciones de alta calidad — un <strong>comportamiento emergente</strong>, no diseñado explícitamente.</p>
+
+    <h3>Por qué funciona</h3>
+    <div class="callout concept">
+        <span class="callout-label">Búsqueda ciega + presión selectiva</span>
+        <p>Los algoritmos genéticos no entienden la semántica del problema. Solo evalúan, seleccionan los mejores y los mezclan. Esa "presión selectiva" combinada con la diversidad genética hace que la población converja a buenas soluciones sin necesidad de conocer la estructura del espacio de búsqueda.</p>
+    </div>
+
+    <h3>Operadores de cruce comunes</h3>
+    <ul>
+        <li><strong>Cruce de un punto:</strong> elegir un punto, intercambiar las partes a ambos lados.</li>
+        <li><strong>Cruce de múltiples puntos:</strong> varios puntos de corte.</li>
+        <li><strong>Cruce uniforme:</strong> cada gen se decide independientemente con probabilidad 0.5.</li>
+    </ul>
+
+    <h3>Cuándo usar genéticos</h3>
+    <div class="compare-grid">
+        <div class="compare-card pro">
+            <h4>Adecuado para</h4>
+            <p>Espacios de búsqueda enormes, no diferenciables, con múltiples óptimos locales. Optimización combinatoria. Cuando el coste de evaluar es alto pero podemos paralelizar.</p>
+        </div>
+        <div class="compare-card con">
+            <h4>Limitaciones</h4>
+            <p>Lentos comparados con métodos basados en gradiente. Hiperparámetros propios (tamaño de población, prob. de mutación). Sin garantía de optimalidad.</p>
+        </div>
+    </div>
+
+    <div class="callout key">
+        <span class="callout-label">Riesgo: consanguinidad</span>
+        <p>Si la presión selectiva es muy alta, la población converge demasiado rápido y se pierde diversidad. Los hijos son cada vez más parecidos entre sí (consanguinidad). El espacio queda mal explorado. <em>La mutación lo combate</em>.</p>
+    </div>
+</section>
+
+<!-- 3.3 NEURAL NETWORKS -->
+<section id="cap15" class="chapter">
+    <div class="chapter-header">
+        <div class="chapter-number">3.3</div>
+        <div class="chapter-title">
+            <div class="chapter-tag">Bloque tres · Capítulo tres</div>
+            <h2>Redes neuronales: del perceptrón al MLP</h2>
+        </div>
+    </div>
+
+    <p>Las redes neuronales son modelos inspirados en la biología pero matemáticamente muy distintos. Su unidad básica es la <strong>neurona artificial</strong>.</p>
+
+    <h3>La neurona artificial</h3>
+    <ol>
+        <li>Recibe varias <strong>entradas</strong> x<sub>i</sub>, cada una multiplicada por un <strong>peso</strong> w<sub>i</sub>.</li>
+        <li><strong>Suma ponderada:</strong> z = Σ(w<sub>i</sub> · x<sub>i</sub>) + b (donde b es el sesgo / bias).</li>
+        <li>Aplica una <strong>función de activación</strong> a z: y = f(z).</li>
+        <li>Esa salida y se propaga a las neuronas siguientes.</li>
+    </ol>
+
+    <h3>Funciones de activación</h3>
+    <div class="cheat-grid">
+        <div class="cheat-card">
+            <h5>Sigmoid</h5>
+            <p>σ(z) = 1/(1+e<sup>−z</sup>). Salida en [0,1]. Clásica pero sufre vanishing gradient.</p>
+        </div>
+        <div class="cheat-card">
+            <h5>Tanh</h5>
+            <p>Salida en [−1,1]. Centrada en 0, mejor que sigmoid en capas ocultas.</p>
+        </div>
+        <div class="cheat-card">
+            <h5>ReLU</h5>
+            <p>max(0, z). La estándar moderna. Rápida, efectiva, evita vanishing gradient.</p>
+        </div>
+        <div class="cheat-card">
+            <h5>Softmax</h5>
+            <p>Para la capa de salida en clasificación multiclase. Convierte logits en probabilidades que suman 1.</p>
+        </div>
+    </div>
+
+    <h3>Del perceptrón simple al perceptrón multicapa (MLP)</h3>
+    <div class="compare-grid">
+        <div class="compare-card">
+            <h4>Perceptrón simple</h4>
+            <p>Una sola neurona, entrada y salida. Solo puede resolver problemas <strong>linealmente separables</strong>. No puede modelar XOR.</p>
+        </div>
+        <div class="compare-card">
+            <h4>Perceptrón multicapa (MLP)</h4>
+            <p>Capa de entrada + una o varias <strong>capas ocultas</strong> + capa de salida. Cada capa totalmente conectada con la siguiente. Puede modelar cualquier función continua (teorema de aproximación universal).</p>
+        </div>
+    </div>
+
+    <h3>Backpropagation: cómo aprende la red</h3>
+    <ol class="algo-steps">
+        <li><strong>Forward pass:</strong> introducir un ejemplo, propagar a través de las capas, obtener una salida.</li>
+        <li><strong>Calcular el error</strong> entre la salida obtenida y la deseada (función de pérdida).</li>
+        <li><strong>Backward pass:</strong> propagar el error hacia atrás, calculando la contribución de cada peso al error final (regla de la cadena).</li>
+        <li><strong>Actualizar los pesos</strong> en la dirección que reduce el error: w ← w − η·∂L/∂w (descenso por gradiente).</li>
+        <li><strong>Repetir</strong> con todos los ejemplos del training set. Una pasada completa = un <em>epoch</em>. El entrenamiento típico requiere muchos epochs.</li>
+    </ol>
+
+    <div class="callout key">
+        <span class="callout-label">El gran hiperparámetro</span>
+        <p>"El principal hiperparámetro de una red neuronal es la propia <strong>arquitectura</strong>: cuántas capas, cuántas neuronas en cada una, cómo se conectan. No es precisamente un modelo sencillo de entrenar". El profesor recomienda inspirarse en arquitecturas existentes para problemas similares.</p>
+    </div>
+
+    <h3>Otros hiperparámetros importantes</h3>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Hiperparámetro</th><th>Función</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Learning rate</strong></td><td>Tamaño del paso en la actualización de pesos</td></tr>
+                <tr><td><strong>Momentum</strong></td><td>Inercia para escapar de mínimos locales</td></tr>
+                <tr><td><strong>Batch size</strong></td><td>Cuántos ejemplos se procesan antes de actualizar pesos</td></tr>
+                <tr><td><strong>Número de epochs</strong></td><td>Cuántas pasadas completas por el dataset</td></tr>
+                <tr><td><strong>Dropout</strong></td><td>Apagar aleatoriamente neuronas en entrenamiento (regularización)</td></tr>
+                <tr><td><strong>Función de pérdida</strong></td><td>cross_entropy (clasif.), MSE (regresión)</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <pre><code class="language-python">from sklearn.neural_network import MLPClassifier
+
+mlp = MLPClassifier(
+    hidden_layer_sizes=(64, 32),  # 2 capas ocultas
+    activation='relu',
+    solver='adam',
+    learning_rate_init=0.001,
+    max_iter=500,
+    random_state=42
+)
+mlp.fit(X_train, y_train)</code></pre>
+
+    <div class="callout exam">
+        <span class="callout-label">Recurso recomendado por el profesor</span>
+        <p>"<strong>TensorFlow Playground</strong> (playground.tensorflow.org). Le comento solamente por encima... te recomiendo que le dediques esas 2 horas, porque merece la pena. <em>Va a preguntar el examen</em>." Es una visualización interactiva de cómo aprende un MLP.</p>
+    </div>
+</section>
+
+<!-- 3.4 DEEP LEARNING -->
+<section id="cap16" class="chapter">
+    <div class="chapter-header">
+        <div class="chapter-number">3.4</div>
+        <div class="chapter-title">
+            <div class="chapter-tag">Bloque tres · Capítulo cuatro</div>
+            <h2>Deep Learning y redes convolucionales (CNN)</h2>
+        </div>
+    </div>
+
+    <p><strong>Deep Learning</strong> = redes neuronales con muchas capas (decenas o centenas) que aprenden representaciones jerárquicas. La diferencia clave con ML tradicional:</p>
+
+    <div class="compare-grid">
+        <div class="compare-card">
+            <h4>ML tradicional</h4>
+            <p>Nosotros diseñamos las features (feature engineering). El algoritmo aprende a clasificar a partir de ellas.</p>
+        </div>
+        <div class="compare-card">
+            <h4>Deep Learning</h4>
+            <p>Le pasamos los datos crudos (píxeles, texto, audio). La red <em>aprende sus propias features</em> automáticamente. Necesita más datos y más cómputo.</p>
+        </div>
+    </div>
+
+    <h3>Redes Neuronales Convolucionales (CNN)</h3>
+    <p>Especializadas en datos con estructura espacial: imágenes (2D), audio (1D), vídeo (3D). Su clave: las <strong>convoluciones</strong>.</p>
+
+    <h4>La operación de convolución</h4>
+    <p>Un <em>filtro</em> (kernel) pequeño (típicamente 3×3) se desliza sobre la imagen multiplicando elemento a elemento y sumando. El resultado es una nueva matriz (mapa de características) que destaca patrones específicos.</p>
+
+    <ul>
+        <li>Diferentes filtros detectan distintas cosas: bordes verticales, horizontales, esquinas, texturas.</li>
+        <li><strong>Los filtros se aprenden automáticamente</strong> durante el entrenamiento, no se diseñan a mano.</li>
+        <li>Cada capa convolucional aprende patrones más complejos: las primeras detectan bordes, las medias detectan texturas y partes, las profundas detectan objetos completos.</li>
+    </ul>
+
+    <h4>Capas de pooling</h4>
+    <p>Reducen la dimensionalidad espacial. Las dos formas más comunes:</p>
+    <ul>
+        <li><strong>Max pooling:</strong> de cada ventana 2×2, conservar el valor máximo.</li>
+        <li><strong>Average pooling:</strong> conservar la media.</li>
+    </ul>
+    <p>Esto hace que la red sea más robusta a pequeñas traslaciones y reduce el cómputo de las capas siguientes.</p>
+
+    <h3>Arquitectura típica de una CNN</h3>
+    <ol class="algo-steps">
+        <li><strong>Capas convolucionales + ReLU + pooling</strong> apiladas. La imagen se va haciendo más pequeña pero con más canales (más conceptos detectados).</li>
+        <li><strong>Flatten:</strong> aplastar el tensor 3D resultante en un vector 1D.</li>
+        <li><strong>Una o varias capas densamente conectadas</strong> (las típicas de un MLP) que toman el vector aplastado.</li>
+        <li><strong>Softmax</strong> en la salida para clasificación multiclase.</li>
+    </ol>
+
+    <div class="callout concept">
+        <span class="callout-label">Intuición que el profesor enfatiza</span>
+        <p>Las primeras capas convolucionales actúan como <em>extractoras de conceptos básicos</em> (bordes, manchas). Las capas más profundas combinan esos conceptos básicos en conceptos más abstractos (ojos, ruedas, alas). Las capas densas finales son las que <em>clasifican</em> a partir de estos conceptos abstractos.</p>
+    </div>
+
+    <h3>Frameworks: TensorFlow, Keras, PyTorch</h3>
+    <p>El profesor menciona que Keras / TensorFlow son los habituales en el curso. PyTorch es la alternativa moderna predominante en investigación.</p>
+
+    <pre><code class="language-python">import tensorflow as tf
+from tensorflow.keras import layers, models
+
+model = models.Sequential([
+    layers.Conv2D(32, (3,3), activation='relu', input_shape=(64,64,3)),
+    layers.MaxPooling2D((2,2)),
+    layers.Conv2D(64, (3,3), activation='relu'),
+    layers.MaxPooling2D((2,2)),
+    layers.Conv2D(128, (3,3), activation='relu'),
+    layers.MaxPooling2D((2,2)),
+    layers.Flatten(),
+    layers.Dense(64, activation='relu'),
+    layers.Dropout(0.5),
+    layers.Dense(10, activation='softmax')
+])
+
+model.compile(
+    optimizer='adam',
+    loss='sparse_categorical_crossentropy',
+    metrics=['accuracy']
+)
+model.fit(X_train, y_train, epochs=20, batch_size=32, validation_split=0.2)</code></pre>
+
+    <h3>GPUs y computación</h3>
+    <p>Las CNN profundas son inviables en CPU. Las <strong>GPUs</strong> (Nvidia con CUDA) ejecutan miles de operaciones en paralelo, acelerando el entrenamiento por 10x-100x. Por eso las tarjetas gráficas dominan el deep learning.</p>
+
+    <h3>Reflexión final del curso</h3>
+    <div class="callout quote">
+        <span class="callout-label">Cierre filosófico de la sesión 10</span>
+        <p>"Hasta dónde se puede llegar con todo esto? La consciencia es probablemente lo más complejo de todo. No sabemos si podemos crear un ordenador consciente. Lo que estamos viendo ahora son simulaciones cada vez más perfectas, pero la conciencia tal vez esté más allá de la física computable. Aun así, vivimos una época maravillosa."</p>
+    </div>
+</section>
+
+<div class="rule"></div>
+
+<!-- ============================================================ -->
+<!-- CLAVES DEL PROFESOR                                          -->
+<!-- ============================================================ -->
+<section id="claves" class="exam-section">
+    <h3 style="margin-top:0">Las 15 claves del profesor (candidatas firmes a examen)</h3>
+
+    <p>Compilación de los puntos que el profesor ha enfatizado, repetido o marcado explícitamente como importantes a lo largo de las sesiones.</p>
+
+    <div class="callout exam">
+        <span class="callout-label">1 · La diferencia supervisado / no supervisado</span>
+        <p>Pregunta literal en sus palabras: "muy muy muy guapa". Supervisado = damos la respuesta correcta al algoritmo. No supervisado = solo le damos los datos y debe encontrar estructura.</p>
+    </div>
+
+    <div class="callout exam">
+        <span class="callout-label">2 · La estandarización es MUY importante</span>
+        <p>"Recordad que este primer paso es MUY importante para obtener un agrupamiento correcto." Aplica a K-means, DBSCAN, jerárquico, PCA, KNN, SVM — todo lo basado en distancias.</p>
+    </div>
+
+    <div class="callout exam">
+        <span class="callout-label">3 · Las métricas no son infalibles</span>
+        <p>"Siempre haga falta interpretar los datos, además de considerar las métricas." En clusters: silhouette puede mentir. En clasificación: la accuracy con desbalance también.</p>
+    </div>
+
+    <div class="callout exam">
+        <span class="callout-label">4 · La métrica de disimilitud depende del tipo de dato</span>
+        <p>Binario → hamming · Continuo → euclidean · Texto / sparse → cosine · Datos con covarianza → mahalanobis.</p>
+    </div>
+
+    <div class="callout exam">
+        <span class="callout-label">5 · Las tres limitaciones del K-means</span>
+        <p>Asume independencia (covarianza = 0) → clusters esféricos. No controla el tamaño relativo. Hace hard-classification. GMM las resuelve las tres.</p>
+    </div>
+
+    <div class="callout exam">
+        <span class="callout-label">6 · DBSCAN detecta outliers (etiqueta −1)</span>
+        <p>"Esta es una característica del DBSCAN que no hemos visto que tenga ningún otro método de clustering hasta el momento, así que quedaos con ella." El −1 es la etiqueta especial.</p>
+    </div>
+
+    <div class="callout exam">
+        <span class="callout-label">7 · GMM es estimador de densidad antes que clasificador</span>
+        <p>"Pensad en GMM principalmente como un estimador de densidad". Se puede MUESTREAR del modelo entrenado para generar nuevos datos sintéticos.</p>
+    </div>
+
+    <div class="callout exam">
+        <span class="callout-label">8 · Preprocesar mejora dramáticamente</span>
+        <p>K-means sobre dígitos puros: ~80%. Aplicando t-SNE antes: ~93%. "Que no se os olvide".</p>
+    </div>
+
+    <div class="callout exam">
+        <span class="callout-label">9 · PCA ≠ Regresión lineal</span>
+        <p>PCA minimiza errores <em>perpendiculares</em>, regresión minimiza errores <em>verticales</em>. PCA es simétrica entre variables, regresión no.</p>
+    </div>
+
+    <div class="callout exam">
+        <span class="callout-label">10 · Data leakage es el error de novato</span>
+        <p>Filtrar información del test al training (incluso por preprocesar todo junto) infla la accuracy artificialmente. <strong>Toda transformación se calcula con SOLO el train</strong>.</p>
+    </div>
+
+    <div class="callout exam">
+        <span class="callout-label">11 · Buenos datos > buen ingeniero</span>
+        <p>"Un mal ingeniero con buenos datos hará un trabajo mejor que un buen ingeniero con malos datos". El preprocesamiento no es accesorio, es el corazón.</p>
+    </div>
+
+    <div class="callout exam">
+        <span class="callout-label">12 · Inventarse datos es adulterar información</span>
+        <p>"No es mejor recortar una instancia que inventar". Si vas a imputar nulos, justifícalo. Si haces oversampling con SMOTE, sé consciente del riesgo.</p>
+    </div>
+
+    <div class="callout exam">
+        <span class="callout-label">13 · Hiperparámetros: Random Search vs Grid</span>
+        <p>Grid es exhaustivo y caro. Random es eficiente y a menudo tan bueno o mejor. Estrategia mixta: Random amplio → Grid fino en la zona prometedora.</p>
+    </div>
+
+    <div class="callout exam">
+        <span class="callout-label">14 · La arquitectura es el hiperparámetro de las redes</span>
+        <p>"El principal hiperparámetro de una red neuronal es la propia arquitectura". Inspirarse en arquitecturas existentes es válido y recomendable.</p>
+    </div>
+
+    <div class="callout exam">
+        <span class="callout-label">15 · Selección de variables: variables sesgadas (cesgo)</span>
+        <p>No incluyas género, raza, nacionalidad en modelos cuyas decisiones afecten personas, aunque tengan poder predictivo. Es ético y suele ser obligatorio.</p>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- PREGUNTAS TIPO EXAMEN                                        -->
+<!-- ============================================================ -->
+<section id="preguntas">
+    <h3>Preguntas tipo examen con respuesta</h3>
+
+    <p>Veinticinco preguntas que cubren los tres bloques. Las primeras son base, las últimas las más capciosas.</p>
+
+    <div class="exam-question">
+        <p><span class="exam-question-num">Q1.</span> ¿Cuál es la diferencia fundamental entre aprendizaje supervisado y no supervisado?</p>
+        <div class="exam-answer">
+            <strong>Respuesta esperada</strong>
+            En supervisado el algoritmo dispone de la respuesta correcta (etiqueta) durante el entrenamiento; aprende un mapeo entrada → salida. En no supervisado solo dispone de los datos y debe descubrir estructura por sí mismo (grupos, dimensiones dominantes, anomalías). Esta es, según el profesor, una pregunta "muy guapa" del examen.
+        </div>
+    </div>
+
+    <div class="exam-question">
+        <p><span class="exam-question-num">Q2.</span> ¿Por qué hay que estandarizar antes de aplicar K-means o DBSCAN?</p>
+        <div class="exam-answer">
+            <strong>Respuesta esperada</strong>
+            Ambos algoritmos usan distancias (Euclidiana). Si una variable está en euros (1–100.000) y otra en edad (1–100), la primera dominará el cálculo de distancias y sesgará los clusters. StandardScaler lleva todo a media 0 y varianza 1.
+        </div>
+    </div>
+
+    <div class="exam-question">
+        <p><span class="exam-question-num">Q3.</span> Enumera las tres limitaciones del K-means que el GMM resuelve.</p>
+        <div class="exam-answer">
+            <strong>Respuesta esperada</strong>
+            (1) Clusters esféricos (independencia entre variables) → GMM permite elipses con covariance_type='full'. (2) No controla tamaño relativo → GMM tiene pesos π_k. (3) Hard-classification → GMM devuelve probabilidades con predict_proba.
+        </div>
+    </div>
+
+    <div class="exam-question">
+        <p><span class="exam-question-num">Q4.</span> ¿Qué ventaja tiene DBSCAN sobre K-means?</p>
+        <div class="exam-answer">
+            <strong>Respuesta esperada</strong>
+            (1) Encuentra clusters de forma arbitraria (no esféricos). (2) Detecta outliers automáticamente etiquetándolos con −1. (3) No necesita especificar k de antemano. (4) No asume distribución de los datos.
+        </div>
+    </div>
+
+    <div class="exam-question">
+        <p><span class="exam-question-num">Q5.</span> ¿En qué se diferencian AIC y BIC para seleccionar componentes en GMM?</p>
+        <div class="exam-answer">
+            <strong>Respuesta esperada</strong>
+            AIC = 2k − 2ln(L̂). BIC = k·ln(n) − 2ln(L̂). Cuando n > 8, ln(n) > 2, así que BIC penaliza más la complejidad. BIC tiende a seleccionar modelos más simples.
+        </div>
+    </div>
+
+    <div class="exam-question">
+        <p><span class="exam-question-num">Q6.</span> ¿Cuál es la diferencia entre PCA y regresión lineal?</p>
+        <div class="exam-answer">
+            <strong>Respuesta esperada</strong>
+            PCA minimiza la distancia perpendicular de los puntos a la(s) componente(s) principales. Regresión lineal minimiza el error vertical de predicción de Y a partir de X. PCA trata todas las variables simétricamente, regresión no.
+        </div>
+    </div>
+
+    <div class="exam-question">
+        <p><span class="exam-question-num">Q7.</span> Explica los pasos E y M del algoritmo EM en GMM.</p>
+        <div class="exam-answer">
+            <strong>Respuesta esperada</strong>
+            Paso E: para cada punto, calcular las responsabilidades ẑ_ik (probabilidad de que el punto pertenezca a cada componente k según el modelo actual). Paso M: usando esas responsabilidades, actualizar los parámetros (π_k, μ_k, Σ_k) para maximizar la verosimilitud. Iterar hasta convergencia.
+        </div>
+    </div>
+
+    <div class="exam-question">
+        <p><span class="exam-question-num">Q8.</span> ¿Qué es data leakage y por qué es problemático?</p>
+        <div class="exam-answer">
+            <strong>Respuesta esperada</strong>
+            Data leakage es cuando información del test (o información que en producción no estaría disponible) se filtra al training. Resultado: el modelo parece tener una accuracy excelente en evaluación, pero falla en producción. Errores típicos: normalizar todo el dataset junto antes de hacer el split, usar como variable de entrada algo derivado de la salida, no respetar el orden temporal en series.
+        </div>
+    </div>
+
+    <div class="exam-question">
+        <p><span class="exam-question-num">Q9.</span> ¿Cuándo NO debe usarse accuracy como métrica de evaluación?</p>
+        <div class="exam-answer">
+            <strong>Respuesta esperada</strong>
+            Cuando hay clases desbalanceadas. Ejemplo del profesor: 99 gatos, 1 perro. Un modelo que predice "gato" siempre tiene 99% de accuracy y es inútil. En desbalance hay que usar F1, precision/recall, AUC, o ajustar el umbral de decisión.
+        </div>
+    </div>
+
+    <div class="exam-question">
+        <p><span class="exam-question-num">Q10.</span> Diferencia entre overfitting y underfitting, con estrategias de mitigación.</p>
+        <div class="exam-answer">
+            <strong>Respuesta esperada</strong>
+            Underfitting: modelo demasiado simple, falla en train y en test. Solución: modelo más complejo, más features, menos regularización. Overfitting: modelo memoriza el train, perfecto en train, mal en test. Solución: regularización, más datos, modelo más simple, validación cruzada, dropout (en redes), pruning (en árboles).
+        </div>
+    </div>
+
+    <div class="exam-question">
+        <p><span class="exam-question-num">Q11.</span> ¿Qué hiperparámetros tiene un árbol de decisión y cómo afectan al overfitting?</p>
+        <div class="exam-answer">
+            <strong>Respuesta esperada</strong>
+            max_depth: profundidad máxima (limitar evita memorización). min_samples_split: muestras mínimas para dividir un nodo (grande = más conservador). min_samples_leaf: muestras mínimas en hoja (suaviza fronteras). max_features: variables consideradas en cada split. ccp_alpha: poda automática. Sin estos parámetros un árbol crecerá hasta tener una hoja por instancia.
+        </div>
+    </div>
+
+    <div class="exam-question">
+        <p><span class="exam-question-num">Q12.</span> ¿Por qué Random Forest tiende a no sobreajustar tanto como un árbol único?</p>
+        <div class="exam-answer">
+            <strong>Respuesta esperada</strong>
+            Combina muchos árboles entrenados sobre muestras bootstrap distintas (bagging) y considerando subconjuntos aleatorios de variables en cada split. Esta doble fuente de aleatoriedad descorrela los árboles, y al promediar sus predicciones la varianza del modelo final se reduce significativamente sin aumentar mucho el sesgo.
+        </div>
+    </div>
+
+    <div class="exam-question">
+        <p><span class="exam-question-num">Q13.</span> Diferencia entre bagging y boosting.</p>
+        <div class="exam-answer">
+            <strong>Respuesta esperada</strong>
+            Bagging: entrena modelos en paralelo sobre subconjuntos aleatorios de los datos y combina sus predicciones (votación o media). Reduce varianza. Ejemplo: Random Forest. Boosting: entrena modelos secuencialmente; cada nuevo modelo intenta corregir los errores del anterior. Reduce sesgo. Ejemplos: AdaBoost, Gradient Boosting, XGBoost.
+        </div>
+    </div>
+
+    <div class="exam-question">
+        <p><span class="exam-question-num">Q14.</span> ¿Qué son los vectores de soporte en una SVM?</p>
+        <div class="exam-answer">
+            <strong>Respuesta esperada</strong>
+            Son los puntos del training que están exactamente sobre el margen del hiperplano separador. Son los únicos que definen el modelo: si eliminamos cualquier otro punto, el hiperplano no cambia. De ahí el nombre del algoritmo.
+        </div>
+    </div>
+
+    <div class="exam-question">
+        <p><span class="exam-question-num">Q15.</span> Explica el "truco del kernel" en SVM.</p>
+        <div class="exam-answer">
+            <strong>Respuesta esperada</strong>
+            Cuando los datos no son linealmente separables, SVM los proyecta a un espacio de mayor dimensión donde sí lo son. El truco es que esto se puede hacer eficientemente sin calcular explícitamente la proyección, usando funciones de kernel (lineal, polinómico, RBF, sigmoid) que computan los productos internos en el espacio transformado.
+        </div>
+    </div>
+
+    <div class="exam-question">
+        <p><span class="exam-question-num">Q16.</span> ¿Cuál es la regla heurística para elegir k en K-NN?</p>
+        <div class="exam-answer">
+            <strong>Respuesta esperada</strong>
+            Una regla común es k ≈ √n (raíz cuadrada del número de instancias) como punto de partida, ajustando con validación cruzada. k pequeño es muy sensible al ruido; k grande crea fronteras de decisión muy suaves pero menos precisas. Se prefieren valores impares en clasificación binaria para evitar empates.
+        </div>
+    </div>
+
+    <div class="exam-question">
+        <p><span class="exam-question-num">Q17.</span> Diferencia conceptual entre Grid Search y Random Search para optimización de hiperparámetros.</p>
+        <div class="exam-answer">
+            <strong>Respuesta esperada</strong>
+            Grid Search prueba TODAS las combinaciones de un grid predefinido (sistemático pero costoso). Random Search muestrea aleatoriamente N combinaciones del espacio de búsqueda (más eficiente cuando solo unos pocos hiperparámetros son realmente importantes). En la práctica, Random Search a menudo encuentra modelos comparables o mejores que Grid Search con una fracción del coste computacional.
+        </div>
+    </div>
+
+    <div class="exam-question">
+        <p><span class="exam-question-num">Q18.</span> Describe el ciclo de un algoritmo genético.</p>
+        <div class="exam-answer">
+            <strong>Respuesta esperada</strong>
+            (1) Inicialización: población aleatoria de cromosomas (cada uno una solución candidata). (2) Evaluación del fitness de cada cromosoma. (3) Selección de padres con probabilidad proporcional a su fitness. (4) Cruce: combinar pares de padres para generar hijos. (5) Mutación: alteraciones aleatorias de baja probabilidad para mantener diversidad. (6) Reemplazo y vuelta al paso 2. Tras muchas generaciones, la población converge a buenas soluciones.
+        </div>
+    </div>
+
+    <div class="exam-question">
+        <p><span class="exam-question-num">Q19.</span> ¿Por qué el perceptrón simple no puede resolver el problema XOR?</p>
+        <div class="exam-answer">
+            <strong>Respuesta esperada</strong>
+            El perceptrón simple solo puede aprender funciones linealmente separables: necesita una recta (hiperplano) que separe las clases. XOR no es linealmente separable: las clases positivas (0,1) y (1,0) no se pueden separar de las negativas (0,0) y (1,1) con una sola recta. Se necesita al menos una capa oculta (perceptrón multicapa) para capturar XOR.
+        </div>
+    </div>
+
+    <div class="exam-question">
+        <p><span class="exam-question-num">Q20.</span> ¿Qué problema resuelve el algoritmo de retropropagación (backpropagation)?</p>
+        <div class="exam-answer">
+            <strong>Respuesta esperada</strong>
+            Backpropagation calcula eficientemente el gradiente de la función de pérdida respecto a CADA peso de la red, propagando el error hacia atrás capa por capa usando la regla de la cadena. Sin él, entrenar redes profundas sería computacionalmente inviable. Esos gradientes se usan para actualizar los pesos vía descenso por gradiente.
+        </div>
+    </div>
+
+    <div class="exam-question">
+        <p><span class="exam-question-num">Q21.</span> Describe la diferencia entre learning rate alto y bajo.</p>
+        <div class="exam-answer">
+            <strong>Respuesta esperada</strong>
+            Learning rate bajo: pasos pequeños, aprendizaje lento, riesgo de quedarse atrapado en mínimos locales. Learning rate alto: pasos grandes, exploración rápida, pero riesgo de oscilar o no converger. Estrategia común: empezar alto (exploración) y reducir progresivamente (explotación) — learning rate schedule.
+        </div>
+    </div>
+
+    <div class="exam-question">
+        <p><span class="exam-question-num">Q22.</span> ¿Por qué las CNN son adecuadas para imágenes y no las redes densamente conectadas?</p>
+        <div class="exam-answer">
+            <strong>Respuesta esperada</strong>
+            Una imagen pequeña de 64×64×3 = 12.288 valores. Una capa densa con 1000 neuronas tendría 12 millones de parámetros — inviable. Las CNN explotan tres ideas: (1) localidad — los píxeles cercanos están más relacionados entre sí; (2) invarianza traslacional — un patrón debe detectarse independientemente de su posición; (3) compartición de parámetros — el mismo filtro se aplica en toda la imagen, reduciendo drásticamente el número de pesos.
+        </div>
+    </div>
+
+    <div class="exam-question">
+        <p><span class="exam-question-num">Q23.</span> ¿Qué hace una capa de pooling y por qué es útil?</p>
+        <div class="exam-answer">
+            <strong>Respuesta esperada</strong>
+            Una capa de pooling reduce las dimensiones espaciales del mapa de características (típicamente a la mitad) tomando el valor máximo (max pooling) o medio (average pooling) de cada ventana. Aporta: (1) reducción de cómputo, (2) invariancia a pequeñas traslaciones, (3) regularización implícita.
+        </div>
+    </div>
+
+    <div class="exam-question">
+        <p><span class="exam-question-num">Q24.</span> Si tienes un dataset con variables binarias (presencia/ausencia de síntomas), ¿qué métrica de disimilitud usarías para clustering jerárquico?</p>
+        <div class="exam-answer">
+            <strong>Respuesta esperada</strong>
+            Distancia de Hamming, que cuenta el número de coordenadas donde dos vectores difieren. La euclidiana carece de sentido semántico con variables binarias.
+        </div>
+    </div>
+
+    <div class="exam-question">
+        <p><span class="exam-question-num">Q25.</span> En la práctica de selección de variables, ¿por qué se usa single linkage en clustering jerárquico?</p>
+        <div class="exam-answer">
+            <strong>Respuesta esperada</strong>
+            Porque single linkage tiende a aislar los elementos atípicos. Como queremos identificar las variables singulares (las más distintas al resto, las más informativas y no redundantes), single linkage las separa rápidamente del grupo principal en el dendrograma.
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- CHEAT SHEET                                                  -->
+<!-- ============================================================ -->
+<section id="cheatsheet">
+    <div class="chapter-header">
+        <div class="chapter-number">§</div>
+        <div class="chapter-title">
+            <div class="chapter-tag">Cierre · referencia rápida</div>
+            <h2>Cheat sheet maestro</h2>
+        </div>
+    </div>
+
+    <h3>Comparativa de TODOS los algoritmos del curso</h3>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Algoritmo</th><th>Tipo</th><th>Hiperparámetro clave</th><th>Cuándo usarlo</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Jerárquico aglom.</strong></td><td>No supervisado</td><td>linkage, métrica</td><td>Quieres la jerarquía completa, datos pequeños</td></tr>
+                <tr><td><strong>K-means</strong></td><td>No supervisado</td><td>k</td><td>Clusters esféricos, datos grandes</td></tr>
+                <tr><td><strong>DBSCAN</strong></td><td>No supervisado</td><td>eps, min_samples</td><td>Formas irregulares + detectar outliers</td></tr>
+                <tr><td><strong>Mean-Shift</strong></td><td>No supervisado</td><td>bandwidth</td><td>No conoces k, formas irregulares</td></tr>
+                <tr><td><strong>GMM</strong></td><td>No supervisado</td><td>n_components, covariance_type</td><td>Probabilidades, generación, elipses</td></tr>
+                <tr><td><strong>PCA</strong></td><td>Reducción dim.</td><td>n_components</td><td>Reducción lineal, visualización 2D</td></tr>
+                <tr><td><strong>K-NN</strong></td><td>Supervisado</td><td>k, métrica</td><td>Pocos datos, baseline rápido</td></tr>
+                <tr><td><strong>Árbol decisión</strong></td><td>Supervisado</td><td>max_depth, criterion</td><td>Necesitas interpretabilidad</td></tr>
+                <tr><td><strong>Random Forest</strong></td><td>Supervisado</td><td>n_estimators, max_features</td><td>Default sensato para datos tabulares</td></tr>
+                <tr><td><strong>SVM</strong></td><td>Supervisado</td><td>kernel, C, gamma</td><td>Muchas variables, pocas instancias</td></tr>
+                <tr><td><strong>MLP</strong></td><td>Supervisado</td><td>capas, lr, batch_size</td><td>Patrones complejos, muchos datos</td></tr>
+                <tr><td><strong>CNN</strong></td><td>Supervisado (DL)</td><td>arquitectura</td><td>Imágenes, audio, datos espaciales</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>Métricas de un vistazo</h3>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Contexto</th><th>Métrica</th><th>Rango</th><th>Mejor</th></tr></thead>
+            <tbody>
+                <tr><td>Clustering intrínseca</td><td>Silhouette</td><td>[−1, 1]</td><td>↑</td></tr>
+                <tr><td>Clustering intrínseca</td><td>Distortion (inertia)</td><td>[0, ∞)</td><td>↓</td></tr>
+                <tr><td>Clustering jerárquico</td><td>Cophenetic coef.</td><td>[−1, 1]</td><td>↑</td></tr>
+                <tr><td>Clustering extrínseca</td><td>ARI / AMI</td><td>≤ 1</td><td>↑</td></tr>
+                <tr><td>GMM</td><td>AIC, BIC</td><td>[0, ∞)</td><td>↓</td></tr>
+                <tr><td>Clasificación balanceada</td><td>Accuracy</td><td>[0, 1]</td><td>↑</td></tr>
+                <tr><td>Clasificación desbalanceada</td><td>F1, AUC</td><td>[0, 1]</td><td>↑</td></tr>
+                <tr><td>Regresión</td><td>MAE, RMSE</td><td>[0, ∞)</td><td>↓</td></tr>
+                <tr><td>Regresión</td><td>R²</td><td>(−∞, 1]</td><td>↑</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h3>Distancias y métricas de disimilitud</h3>
+    <div class="cheat-grid">
+        <div class="cheat-card"><h5>euclidean</h5><p>L2. Default. Datos numéricos continuos sin alta covarianza.</p></div>
+        <div class="cheat-card"><h5>cityblock (Manhattan)</h5><p>L1. Robusto a outliers, datos en grid.</p></div>
+        <div class="cheat-card"><h5>hamming</h5><p>Coordenadas que difieren. Datos binarios o categóricos.</p></div>
+        <div class="cheat-card"><h5>cosine</h5><p>Ángulo entre vectores. Texto, vectores dispersos.</p></div>
+        <div class="cheat-card"><h5>mahalanobis</h5><p>Generalización de euclidiana con covarianzas.</p></div>
+    </div>
+
+    <h3>Workflow estándar para cualquier práctica</h3>
+    <ol class="algo-steps">
+        <li>Cargar datos. Inspeccionar tipos, dimensiones, nulos.</li>
+        <li>Análisis exploratorio: histogramas, correlaciones, valores únicos.</li>
+        <li>Train/test split (¡antes de cualquier transformación!).</li>
+        <li>Preprocesamiento (calculado SOLO con el train): imputación, codificación, escalado.</li>
+        <li>Validación cruzada en el train para comparar modelos.</li>
+        <li>Optimización de hiperparámetros del mejor candidato.</li>
+        <li>Evaluación final en el test (una sola vez).</li>
+        <li>Documentación: justificar cada decisión.</li>
+    </ol>
+</section>
+
+<!-- ============================================================ -->
+<!-- TIPS PRACTICAS                                              -->
+<!-- ============================================================ -->
+<section id="practicas">
+    <h3>Tips concretos para las prácticas</h3>
+
+    <h4>Práctica 1 (no supervisado · DengAI)</h4>
+    <ul>
+        <li>Es <strong>obligatoria entregar</strong> pero NO obligatoria aprobar. La nota se mantiene si decides no reentregar.</li>
+        <li>La estructura debe seguir el orden: análisis univariante → correlaciones → preprocesamiento → reducción de dimensión → clustering → discusión.</li>
+        <li>Probar mínimo <strong>4 algoritmos</strong> de clustering distintos.</li>
+        <li>Lo más importante <em>no es el código</em> sino la <strong>explicación de los resultados</strong> y la comparación entre algoritmos.</li>
+        <li>La convocatoria adelantada (22 de marzo) es una segunda oportunidad: te devuelven feedback y puedes mejorar.</li>
+    </ul>
+
+    <h4>Práctica 2 (supervisado · predicción de bicicletas)</h4>
+    <ul>
+        <li><strong>OBLIGATORIO aprobarla</strong> para aprobar la asignatura. Nota máxima posible si suspendes esta = 4.</li>
+        <li>Hay competición pública: tienes que subir tus predicciones a una página web para obtener la métrica real (el conjunto de test es secreto).</li>
+        <li>OJO con las submissions: <strong>no abusar</strong>, hacer pocas y bien pensadas. Demasiadas submissions = data leakage.</li>
+        <li>Datos hasta 2011-2012. Dividir entre los dos años (no aleatorio) para validación temporal.</li>
+        <li>Es un problema de regresión (cantidad de bicicletas) — usar MAE o RMSE como métricas, no accuracy.</li>
+        <li>Los 3 estudiantes con mejor modelo en la competición pública obtienen +0.5 en la nota final.</li>
+    </ul>
+
+    <h4>Para la presentación / informe</h4>
+    <ul>
+        <li>Un único cuaderno Jupyter (.ipynb) con código + resultados.</li>
+        <li>Cada gráfico debe estar ANTES seguido por una explicación de qué muestra y por qué importa.</li>
+        <li>La sección de discusión es la que más nota da. Comparar resultados entre modelos, justificar decisiones, proponer mejoras.</li>
+        <li>"Lo más importante de todo son las explicaciones... no basta con ejecutar los algoritmos: hay que comparar e interpretar".</li>
+    </ul>
+
+    <h4>El examen final, planificación</h4>
+    <ul>
+        <li>Hacer el examen de vídeos en convocatoria adelantada (es regalo, +10%).</li>
+        <li>Cumplir las 4 reglas del foro: 2 posts, 700+ palabras, mencionar a un compañero, citar fuentes.</li>
+        <li>Antes del examen: desinstalar TeamViewer, AnyDesk, cerrar WhatsApp Web. Verificar la cámara.</li>
+        <li>Iniciar el examen en los primeros 15 minutos. Leer dos veces cada pregunta.</li>
+        <li>En las preguntas de opción múltiple: TODAS las correctas Y NINGUNA incorrecta para sumar. Si dudas en una opción, mejor no marcarla.</li>
+    </ul>
+</section>
+
+<div class="ornament">fin</div>
+
+<footer>
+    <p>Guía integral de Machine Learning · 07 MBID · Máster en Big Data y Visual Analytics · VIU</p>
+    <p style="margin-top:10px;font-size:11px">Construida a partir de las once transcripciones de las sesiones de clase y los seis notebooks oficiales de prácticas</p>
+</footer>
+
+</main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+
+<script>
+// Scroll progress bar
+window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const scroll = h.scrollTop;
+    const total = h.scrollHeight - h.clientHeight;
+    document.getElementById('progressBar').style.width = ((scroll / total) * 100) + '%';
+});
+
+// Smooth reveal on scroll
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.opacity = 1;
+            entry.target.style.transform = 'translateY(0)';
+        }
+    });
+}, { threshold: 0.05 });
+
+document.querySelectorAll('.callout, .exam-question').forEach(el => {
+    el.style.opacity = 0;
+    el.style.transform = 'translateY(15px)';
+    el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+    observer.observe(el);
+});
+</script>
+
+</body>
+</html>
